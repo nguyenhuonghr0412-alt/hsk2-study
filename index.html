@@ -598,20 +598,22 @@
     }
 
     .vocab-illus-box {
-      width: 72px;
-      height: 72px;
-      border-radius: 16px;
+      width: 84px;
+      height: 84px;
+      border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       position: relative;
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      border: 1.5px solid rgba(79, 70, 229, 0.12);
+      box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.8), 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
     .vocab-illus-box svg {
-      width: 44px;
-      height: 44px;
+      width: 62px;
+      height: 62px;
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.1));
     }
 
     .vocab-illus-num {
@@ -971,6 +973,166 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+    }
+
+    /* Radical Breakdown Chips */
+    .radical-section {
+      background: #f8faff;
+      border: 1px solid #e0e7ff;
+      border-radius: 11px;
+      padding: 8px 10px;
+    }
+    .radical-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: #4338ca;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .radical-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .radical-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .radical-chip:hover {
+      background: #eef2ff;
+      border-color: var(--primary);
+    }
+    .radical-chip .r-char {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+    .radical-chip .r-rad {
+      color: #4f46e5;
+      font-weight: 700;
+    }
+
+    /* Clickable Chinese Word Lookup */
+    .zh-word-tap {
+      cursor: pointer;
+      border-bottom: 1.5px dotted rgba(79, 70, 229, 0.32);
+      border-radius: 4px;
+      padding: 0 1px;
+      transition: background-color 0.12s, color 0.12s;
+    }
+    .zh-word-tap:hover, .zh-word-tap:active {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    /* Daily Adaptive 5-7 Words Bar */
+    .daily-quota-bar {
+      background: linear-gradient(to right, #eef2ff, #f0f9ff);
+      border: 1.5px solid #c7d2fe;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quota-info h4 {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+    .quota-info p {
+      font-size: 0.79rem;
+      color: #475569;
+    }
+    .quota-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* Live Mic Bar (Zero Audio Storage) */
+    .mic-live-bar {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(520px, calc(100vw - 24px));
+      background: #0f172a;
+      color: #fff;
+      border: 2px solid #ef4444;
+      border-radius: 16px;
+      padding: 12px 14px;
+      z-index: 450;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mic-live-bar.open { display: flex; }
+
+    /* Lookup Modal */
+    .lookup-modal-card {
+      max-width: 520px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .lookup-radical-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #4f46e5;
+      border-radius: 0 10px 10px 0;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    /* Import Modal 3-Tab Switcher */
+    .import-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .import-tab-btn {
+      padding: 8px 6px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .import-tab-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .import-pane { display: none; }
+    .import-pane.active { display: block; }
+    .import-dropzone {
+      border: 2px dashed #a5b4fc;
+      background: #f8faff;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 10px;
     }
 
     /* ==================== QUESTION CARDS (STEPS 2 & 3) ==================== */
@@ -1725,13 +1887,31 @@
     <section id="tab-vocab" class="tab-pane active">
       <div class="section-toolbar">
         <div class="section-toolbar-title">
-          <h3>📖 Bước 1: Học Từ Vựng Trực Quan & Cấu Trúc Ngữ Pháp</h3>
-          <p>Học kỹ Chữ Hán, Pinyin, Loại từ, Hình minh họa, Cách dùng và Nghe phát âm trước khi sang Bước 2 làm bài tập.</p>
+          <h3>📖 Bước 1: Học Từ Vựng Trực Quan, Bộ Thủ & Cấu Trúc</h3>
+          <p>Chạm vào <strong>bất kỳ chữ Hán nào</strong> ở mọi bài tập để tra nghĩa + phân tích bộ thủ ngay. Bấm <strong>🎤 Đọc</strong> để chấm phát âm (không lưu ghi âm).</p>
         </div>
         <div class="toolbar-actions">
-          <button class="btn btn-audio btn-sm" id="btnSpeakAllVocab">🔊 Đọc toàn bộ từ</button>
+          <button class="btn btn-audio btn-sm" id="btnSpeakAllVocab">🔊 Đọc nhóm từ</button>
           <button class="btn btn-outline btn-sm" id="btnToggleVocabView">📊 Xem dạng bảng</button>
           <button class="btn btn-primary btn-sm" data-goto-tab="tab-part1">Sang Bước 2: Luyện cấu trúc ➡️</button>
+        </div>
+      </div>
+
+      <!-- Thanh Chia Lộ Trình 5-7 Từ/Ngày Thích Ứng -->
+      <div class="daily-quota-bar">
+        <div class="quota-info">
+          <h4 id="quotaHeadline">🎯 Mục tiêu hôm nay: 5 từ trọng tâm (Dễ nhớ, tránh quá tải)</h4>
+          <p id="quotaSubtext">Tự động điều chỉnh 5–7 từ/ngày dựa trên độ khó và mức độ thuộc từ cũ của bạn.</p>
+        </div>
+        <div class="quota-controls">
+          <select id="dailyQuotaMode" aria-label="Số từ mỗi ngày" style="font-size:0.82rem; padding:6px 9px;">
+            <option value="auto" selected>🤖 Tự động (5–7 từ/ngày)</option>
+            <option value="5">5 từ / ngày</option>
+            <option value="6">6 từ / ngày</option>
+            <option value="7">7 từ / ngày</option>
+            <option value="all">📚 Hiện toàn bộ bài</option>
+          </select>
+          <select id="dailyBatchSelect" aria-label="Chọn chặng học" style="font-size:0.82rem; padding:6px 9px;"></select>
         </div>
       </div>
 
@@ -1931,18 +2111,27 @@
 
           <div class="setting-row" style="flex-direction:column; align-items:stretch; background:#f8fafc; padding:12px; border-radius:12px; margin-top:8px; border:1px solid #e2e8f0;">
             <div class="setting-label" style="margin-bottom:8px;">
-              <h4>📱 Thông báo nổi Từ Vựng không cần mở Web (0% Pin & Bộ nhớ)</h4>
-              <p>Tải gói lịch nhắc từng từ vựng (<code>.ics</code>) để iPhone 17 tự hiện chữ Hán + Pinyin + Nghĩa ngay trên màn hình khóa theo chu kỳ Spaced Repetition mà không cần chạy ngầm Safari:</p>
+              <h4>📱 Thông báo nổi Từ Vựng khi KHÓA MÀN HÌNH iPhone 17</h4>
+              <p><strong>Lưu ý quan trọng trên iOS:</strong> Khi đóng app hoặc khóa máy, Apple chặn web chạy hẹn giờ nền. Để iPhone tự hiện thông báo nổi trên màn hình khóa (<strong>0% pin nền</strong>):</p>
+              <ul style="font-size:0.79rem; color:#334155; margin:6px 0 0 18px; line-height:1.45;">
+                <li><strong>Cách 1 (Dễ nhất):</strong> Bấm nút xanh dưới đây ➔ chọn <em>Lịch (Calendar)</em> ➔ <strong>Thêm tất cả</strong> (nên thêm vào lịch phụ tên "Học HSK 2").</li>
+                <li><strong>Cách 2 (Dùng Phím tắt iPhone):</strong> Copy link <code>vocab.json</code> để app <em>Phím tắt ➔ Tự động hóa</em> tự lấy ngẫu nhiên 1 từ & hiện thông báo nổi theo giờ.</li>
+                <li><strong>Trong lúc mở app:</strong> Bấm <em>🔔 Cấp quyền thông báo</em> ở trên ngay trong app đã cài ra màn hình chính.</li>
+              </ul>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
               <button class="btn btn-success btn-sm" id="btnDownloadVocabIcsPack">📲 Tải Gói Nhắc Từng Từ (iPhone .ics)</button>
-              <button class="btn btn-outline btn-sm" id="btnCopyVocabJsonUrl">🔗 Copy link vocab.json (iPhone Phím tắt)</button>
+              <button class="btn btn-outline btn-sm" id="btnCopyVocabJsonUrl">🔗 Copy link vocab.json (Phím tắt iPhone)</button>
             </div>
           </div>
 
           <div style="margin-top:16px; padding-top:14px; border-top:1px dashed var(--border);">
             <h4 style="font-size:0.92rem; margin-bottom:4px;">📅 Nhật ký hoàn thành bài học (7 ngày gần nhất)</h4>
             <div class="history-grid" id="studyHistoryGrid"></div>
+            <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; background:#f8fafc; padding:10px 12px; border-radius:10px; border:1px solid #e2e8f0;">
+              <span style="font-size:0.78rem; color:var(--text-muted);" id="storageUsageText">💾 Bộ nhớ ứng dụng: ~0 KB (Không lưu file ghi âm)</span>
+              <button class="btn btn-outline btn-sm" id="btnClearTempStorage">🧹 Dọn bộ nhớ đệm</button>
+            </div>
           </div>
         </div>
 
@@ -1994,83 +2183,170 @@
     <div id="reminderPopupBody"></div>
   </div>
 
-  <!-- Modal Nhập bài học mới (JSON) -->
+  <!-- Modal Nhập bài học mới (3 chế độ: Ảnh/Video AI, Dán chữ nhanh, JSON) -->
   <div class="modal-backdrop" id="importModal">
-    <div class="modal-card">
-      <h3>📥 Nhập dữ liệu bài học mới</h3>
-      <p style="font-size:0.84rem; color:var(--text-muted);">
-        Khi bạn gửi ảnh chụp màn hình Super Chinese mới hàng ngày, AI sẽ tự động cập nhật Google Sheet và Web App này. Bạn cũng có thể dán JSON bài học vào đây:
-      </p>
-      <textarea id="importJsonTextarea" placeholder='{"id": "bai-moi", "title": "Bài học mới...", ...}'></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:10px;">
-        <button class="btn btn-outline" id="btnCloseImportModal">Đóng</button>
-        <button class="btn btn-primary" id="btnConfirmImport">Nạp bài học</button>
+    <div class="modal-card" style="max-height:90vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>📥 Thêm Bài Học Mới (Không cần biết code)</h3>
+        <button class="btn btn-outline btn-sm" id="btnCloseImportModal">✕</button>
+      </div>
+
+      <div class="import-tabs">
+        <button type="button" class="import-tab-btn active" data-imp-tab="imp-media">📸 Ảnh / Video</button>
+        <button type="button" class="import-tab-btn" data-imp-tab="imp-quick">📋 Dán chữ nhanh</button>
+        <button type="button" class="import-tab-btn" data-imp-tab="imp-json">{ } Dán JSON</button>
+      </div>
+
+      <!-- Tab 1: Ảnh / Video Super Chinese -->
+      <div id="imp-media" class="import-pane active">
+        <div class="import-dropzone">
+          <div style="font-size:1.6rem; margin-bottom:4px;">📱 📸 🎬</div>
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Chọn ảnh chụp màn hình hoặc video quay màn hình Super Chinese</div>
+          <input type="file" id="importMediaInput" accept="image/*,video/*" multiple style="max-width:100%; font-size:0.82rem;" />
+          <div id="importMediaPreview" style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">Chưa chọn file nào.</div>
+        </div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;">
+          <label for="geminiApiKeyInput" style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">🔑 Gemini API Key cá nhân (chỉ lưu trên trình duyệt máy bạn):</label>
+          <input type="password" id="geminiApiKeyInput" placeholder="Dán key AIza... (lấy miễn phí tại aistudio.google.com)" style="width:100%; font-size:0.85rem; padding:7px 10px;" />
+          <div style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+            💡 Nếu chưa có API Key, bạn chỉ cần gửi trực tiếp ảnh/video vào khung chat Antigravity hoặc dùng tab <strong>📋 Dán chữ nhanh</strong> bên cạnh!
+          </div>
+        </div>
+
+        <div id="importMediaStatus" style="font-size:0.82rem; color:var(--primary); font-weight:600; margin-bottom:8px;"></div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-primary" id="btnAiParseMedia">✨ AI Đọc Ảnh/Video & Tạo Bài Học</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Dán chữ nhanh (Không cần JSON) -->
+      <div id="imp-quick" class="import-pane">
+        <input type="text" id="quickLessonTitle" placeholder="Tên bài học (VD: Bài 5 - Đi mua sắm)" style="width:100%; margin-bottom:8px; font-size:0.9rem;" />
+        <p style="font-size:0.79rem; color:var(--text-muted); margin-bottom:6px;">
+          Dán danh sách từ vựng từ iPhone Live Text / Quizlet hoặc gõ mỗi dòng 1 từ (hỗ trợ: <code>Chữ Hán</code> hoặc <code>Chữ Hán | Pinyin | Nghĩa</code> hoặc copy từ Quizlet):
+        </p>
+        <textarea id="quickVocabTextarea" style="height:170px;" placeholder="准备 | zhǔnbèi | chuẩn bị&#10;便宜 | piányi | rẻ&#10;服务员&#10;机场"></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-primary" id="btnQuickCreateLesson">✨ Tạo bài học ngay</button>
+        </div>
+      </div>
+
+      <!-- Tab 3: Dán JSON -->
+      <div id="imp-json" class="import-pane">
+        <p style="font-size:0.8rem; color:var(--text-muted);">Dán khối JSON bài học đầy đủ do AI xuất ra:</p>
+        <textarea id="importJsonTextarea" style="height:170px;" placeholder='{"id": "bai-moi", "title": "Bài học mới...", ...}'></textarea>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" class="btn btn-primary" id="btnConfirmImport">Nạp bài học JSON</button>
+        </div>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast">Thông báo</div>
 
+  <!-- Thanh Trực Tiếp Khi Đang Thu Nhận Giọng Nói (Không Lưu File Ghi Âm) -->
+  <div class="mic-live-bar" id="micLiveBar" role="status" aria-live="polite">
+    <div style="min-width:0; flex:1;">
+      <div style="font-size:0.74rem; color:#fca5a5; font-weight:800;">🎙️ ĐANG NGHE PHÁT ÂM (KHÔNG LƯU GHI ÂM)</div>
+      <div id="micLiveInterim" class="zh-text" style="font-size:1rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Hãy đọc to rõ từ/câu tiếng Trung...</div>
+    </div>
+    <button class="btn btn-primary btn-sm" id="btnStopAndScoreMic" style="background:#ef4444; border:none;">⏹️ Dừng & Chấm</button>
+  </div>
+
+  <!-- Modal Tra Từ Điển Nhanh & Phân Tích Bộ Thủ (Chạm vào chữ bất kỳ) -->
+  <div class="modal-backdrop" id="lookupModal">
+    <div class="modal-card lookup-modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px;">
+        <div>
+          <span style="font-size:0.72rem; font-weight:800; color:#4f46e5; text-transform:uppercase;">🔍 Tra từ nhanh & Phân tích bộ thủ</span>
+          <div style="display:flex; align-items:baseline; gap:10px; margin-top:2px;">
+            <span id="lookupHanzi" class="zh-text" style="font-size:2.2rem; font-weight:800; color:#0f172a;"></span>
+            <span id="lookupPinyin" style="font-size:1.05rem; font-weight:700; color:#4f46e5;"></span>
+            <span id="lookupPos" class="pos-badge"></span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnCloseLookupModal">✕</button>
+      </div>
+
+      <div id="lookupMeaning" class="vocab-meaning-box" style="margin-bottom:10px;"></div>
+      <div id="lookupUsage" style="font-size:0.84rem; color:#334155; margin-bottom:12px;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-audio btn-sm" id="btnLookupSpeak">🔊 Nghe chuẩn</button>
+        <button class="btn btn-mic btn-sm" id="btnLookupMic">🎤 Đọc thử từ này</button>
+        <a class="btn btn-outline btn-sm" id="btnLookupExternal" href="#" target="_blank" rel="noopener">🌐 Tra thêm Hanzii</a>
+      </div>
+
+      <div id="lookupPronunResult" class="pronun-result" style="margin-bottom:12px;"></div>
+
+      <div>
+        <h4 style="font-size:0.88rem; font-weight:800; color:#1e1b4b; margin-bottom:8px;">🧱 Phân tích Bộ thủ & Cách nhớ từng chữ Hán:</h4>
+        <div id="lookupRadicalsList"></div>
+      </div>
+    </div>
+  </div>
+
   <script>
     /********************************************************************
-     * BỘ MINH HỌA SVG TRỰC QUAN CHO TỪNG TỪ VỰNG (OFFLINE-READY, RETINA)
+     * BỘ MINH HỌA SVG ĐA LỚP SINH ĐỘNG (RETINA & OFFLINE-READY)
      ********************************************************************/
     const SVG_ILLUSTRATIONS = {
       checklist: {
-        bg: "#eff6ff",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="10" width="40" height="46" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M22 24l4 4 8-8M22 38l4 4 8-8" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 24h8M38 38h8" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/></svg>`
+        bg: "linear-gradient(135deg, #eff6ff, #dbeafe)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><defs><linearGradient id="gCheck" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect x="16" y="12" width="46" height="58" rx="10" fill="#ffffff" stroke="url(#gCheck)" stroke-width="3"/><rect x="29" y="7" width="20" height="10" rx="4" fill="#3b82f6"/><circle cx="28" cy="30" r="5.5" fill="#dcfce7"/><path d="M25 30l2.2 2.2 4.3-4.5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="28" width="16" height="4" rx="2" fill="#93c5fd"/><circle cx="28" cy="44" r="5.5" fill="#dcfce7"/><path d="M25 44l2.2 2.2 4.3-4.5" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="38" y="42" width="14" height="4" rx="2" fill="#93c5fd"/><rect x="24" y="56" width="28" height="4" rx="2" fill="#e2e8f0"/><path d="M62 20l4-4 3 3-4 4-3-3zM54 28l8-8 3 3-8 8-4 1 1-4z" fill="#f59e0b"/></svg>`
       },
       hourglass: {
-        bg: "#f0fdf4",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M18 12h28M18 52h28" stroke="#15803d" stroke-width="4" stroke-linecap="round"/><path d="M22 12v10c0 6 10 10 10 10s10-4 10-10V12H22z" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/><path d="M22 52V42c0-6 10-10 10-10s10 4 10 10v10H22z" fill="#86efac" stroke="#16a34a" stroke-width="3"/></svg>`
+        bg: "linear-gradient(135deg, #f0fdf4, #dcfce7)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="32" fill="#ffffff" opacity="0.7"/><rect x="20" y="12" width="40" height="6" rx="3" fill="#15803d"/><rect x="20" y="62" width="40" height="6" rx="3" fill="#15803d"/><path d="M25 18h30v8c0 9-15 14-15 14s-15-5-15-14v-8z" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.8"/><path d="M25 62h30v-8c0-9-15-14-15-14s-15 5-15 14v8z" fill="#86efac" stroke="#16a34a" stroke-width="2.8"/><path d="M31 24h18c0 5-9 9-9 9s-9-4-9-9z" fill="#f59e0b"/><path d="M29 59h22c-2-5-7-8-11-8s-9 3-11 8z" fill="#f59e0b"/><circle cx="40" cy="44" r="1.8" fill="#d97706"/><circle cx="40" cy="49" r="1.5" fill="#d97706"/></svg>`
       },
       waiter: {
-        bg: "#f5f3ff",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="20" r="9" fill="#ddd6fe" stroke="#6d28d9" stroke-width="3"/><path d="M16 50c0-9 7-15 16-15s16 6 16 15" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/><path d="M40 36h16l-2 6H42l-2-6z" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/></svg>`
+        bg: "linear-gradient(135deg, #f5f3ff, #ede9fe)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="34" cy="23" r="11" fill="#fde68a" stroke="#7c3aed" stroke-width="2.5"/><path d="M23 20c2-7 20-7 22 0" fill="#4c1d95"/><circle cx="30.5" cy="23" r="1.5" fill="#1e293b"/><circle cx="37.5" cy="23" r="1.5" fill="#1e293b"/><path d="M31 27.5c2 2 4 2 6 0" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/><path d="M16 64c0-12 8-20 18-20s18 8 18 20" fill="#7c3aed"/><path d="M29 44l5 8 5-8" fill="#ffffff"/><path d="M31 45l3 2.5 3-2.5" stroke="#ef4444" stroke-width="2.5"/><path d="M46 47h24l-3 6H49l-3-6z" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><path d="M49 47c0-7 5-12 9-12s9 5 9 12" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/><circle cx="58" cy="33" r="2.2" fill="#64748b"/></svg>`
       },
       pricetag: {
-        bg: "#fff7ed",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 30L30 12h20v20L32 50 12 30z" fill="#ffedd5" stroke="#ea580c" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="21" r="3.5" fill="#ea580c"/><path d="M25 31l8 8M33 31l-8 8" stroke="#c2410c" stroke-width="2.5" stroke-linecap="round"/></svg>`
+        bg: "linear-gradient(135deg, #fff7ed, #ffedd5)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M14 38L38 14h24v24L38 62 14 38z" fill="#fb923c" stroke="#c2410c" stroke-width="3" stroke-linejoin="round"/><circle cx="52" cy="24" r="4.5" fill="#ffffff" stroke="#c2410c" stroke-width="2.5"/><path d="M29 38l11 11M40 38L29 49" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/><circle cx="57" cy="57" r="13" fill="#fde047" stroke="#ca8a04" stroke-width="2.5"/><text x="57" y="62" font-size="14" font-weight="800" fill="#a16207" text-anchor="middle">¥</text></svg>`
       },
       distance: {
-        bg: "#fdf2f8",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M16 28c0-7 5.5-12 12-12s12 5 12 12c0 9-12 20-12 20S16 37 16 28z" fill="#fbcfe8" stroke="#be185d" stroke-width="3"/><circle cx="28" cy="27" r="4" fill="#be185d"/><path d="M32 50h20" stroke="#be185d" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/><circle cx="50" cy="50" r="4" fill="#db2777"/></svg>`
+        bg: "linear-gradient(135deg, #fdf2f8, #fce7f3)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="10" y="16" width="60" height="48" rx="12" fill="#ffffff" stroke="#fbcfe8" stroke-width="2.5"/><path d="M22 52c8-16 26 2 34-16" stroke="#db2777" stroke-width="3.5" stroke-dasharray="5 5" stroke-linecap="round"/><path d="M22 25c-5 0-9 4-9 9 0 7 9 16 9 16s9-9 9-16c0-5-4-9-9-9z" fill="#ec4899"/><circle cx="22" cy="34" r="3.5" fill="#fff"/><path d="M58 17c-5 0-9 4-9 9 0 7 9 16 9 16s9-9 9-16c0-5-4-9-9-9z" fill="#4f46e5"/><circle cx="58" cy="26" r="3.5" fill="#fff"/></svg>`
       },
       airport: {
-        bg: "#e0f2fe",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M10 38l16-6 6-18h5l-2 18 15-4 4 4-15 8-3 12h-5l1-11-16 4-6-7z" fill="#bae6fd" stroke="#0284c7" stroke-width="3" stroke-linejoin="round"/></svg>`
+        bg: "linear-gradient(135deg, #e0f2fe, #bae6fd)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="31" fill="#38bdf8" opacity="0.22"/><path d="M16 54c4-5 12-5 15 0 3-3 9-2 11 2H16v-2z" fill="#ffffff"/><path d="M46 24c4-4 10-3 13 1 3-2 7 0 8 4H46v-5z" fill="#ffffff"/><path d="M14 45l18-7 9-22h6l-3 22 18-5 5 5-18 9-4 14h-6l2-13-19 5-8-8z" fill="#0284c7" stroke="#0369a1" stroke-width="2.2" stroke-linejoin="round"/><path d="M35 38l18-5" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/></svg>`
       },
       bus: {
-        bg: "#fefce8",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><rect x="12" y="14" width="40" height="32" rx="7" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/><rect x="17" y="19" width="30" height="13" rx="3" fill="#ffffff" stroke="#ca8a04" stroke-width="2"/><circle cx="20" cy="48" r="4" fill="#334155"/><circle cx="44" cy="48" r="4" fill="#334155"/></svg>`
+        bg: "linear-gradient(135deg, #fefce8, #fef08a)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><rect x="12" y="18" width="56" height="38" rx="10" fill="#facc15" stroke="#a16207" stroke-width="2.8"/><rect x="17" y="24" width="20" height="15" rx="4" fill="#e0f2fe" stroke="#a16207" stroke-width="2"/><rect x="41" y="24" width="22" height="15" rx="4" fill="#e0f2fe" stroke="#a16207" stroke-width="2"/><rect x="12" y="43" width="56" height="5" fill="#ef4444"/><circle cx="22" cy="58" r="7" fill="#1e293b"/><circle cx="22" cy="58" r="3" fill="#cbd5e1"/><circle cx="58" cy="58" r="7" fill="#1e293b"/><circle cx="58" cy="58" r="3" fill="#cbd5e1"/><circle cx="62" cy="50" r="2.5" fill="#fef08a"/></svg>`
       },
       clock: {
-        bg: "#eef2ff",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3"/><path d="M32 20v12l9 5" stroke="#4f46e5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+        bg: "linear-gradient(135deg, #eef2ff, #e0e7ff)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="27" fill="#ffffff" stroke="#4f46e5" stroke-width="4"/><circle cx="40" cy="40" r="22" fill="#eef2ff"/><path d="M40 20v4M40 56v4M20 40h4M56 40h4" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/><path d="M40 40V25" stroke="#1e1b4b" stroke-width="3.8" stroke-linecap="round"/><path d="M40 40l11 6" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round"/><circle cx="40" cy="40" r="3.5" fill="#4f46e5"/></svg>`
       },
       ongoing: {
-        bg: "#ecfeff",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" fill="#cffafe" stroke="#0891b2" stroke-width="3"/><path d="M26 22l16 10-16 10V22z" fill="#0891b2"/></svg>`
+        bg: "linear-gradient(135deg, #ecfeff, #cffafe)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="28" fill="#06b6d4" opacity="0.18"/><circle cx="40" cy="40" r="22" fill="#0891b2"/><path d="M34 29l19 11-19 11V29z" fill="#ffffff"/><path d="M16 24a28 28 0 0 1 14-11M64 56a28 28 0 0 1-14 11" stroke="#0891b2" stroke-width="3" stroke-linecap="round"/></svg>`
       },
       tell: {
-        bg: "#eff6ff",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M12 16h40v26H26l-10 8v-8h-4V16z" fill="#dbeafe" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/><path d="M22 26h20M22 33h13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/></svg>`
+        bg: "linear-gradient(135deg, #eff6ff, #dbeafe)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M12 20c0-5 4-9 9-9h38c5 0 9 4 9 9v26c0 5-4 9-9 9H33l-13 11V55h-1c-4 0-7-4-7-9V20z" fill="#3b82f6"/><rect x="24" y="25" width="32" height="5" rx="2.5" fill="#ffffff"/><rect x="24" y="35" width="22" height="5" rx="2.5" fill="#bfdbfe"/><circle cx="56" cy="58" r="10" fill="#22c55e" stroke="#ffffff" stroke-width="2.5"/><path d="M52 58h8M56 54v8" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/></svg>`
       },
       introduce: {
-        bg: "#f0fdf4",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><circle cx="22" cy="22" r="7" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/><circle cx="42" cy="22" r="7" fill="#bbf7d0" stroke="#16a34a" stroke-width="3"/><path d="M11 46c0-7 5-11 11-11s11 4 11 11M31 46c0-7 5-11 11-11s11 4 11 11" stroke="#16a34a" stroke-width="3" stroke-linecap="round"/></svg>`
+        bg: "linear-gradient(135deg, #f0fdf4, #dcfce7)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><circle cx="26" cy="26" r="10" fill="#86efac" stroke="#16a34a" stroke-width="2.8"/><circle cx="54" cy="26" r="10" fill="#93c5fd" stroke="#2563eb" stroke-width="2.8"/><path d="M11 60c0-10 7-16 15-16s15 6 15 16" fill="#22c55e" opacity="0.88"/><path d="M39 60c0-10 7-16 15-16s15 6 15 16" fill="#3b82f6" opacity="0.88"/><path d="M35 30h10M41 26l4 4-4 4" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
       },
       idea: {
-        bg: "#fefce8",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 12c-9 0-15 6-15 14 0 5 3 9 7 12v6h16v-6c4-3 7-7 7-12 0-8-6-14-15-14z" fill="#fef08a" stroke="#d97706" stroke-width="3"/><path d="M26 50h12" stroke="#d97706" stroke-width="3.5" stroke-linecap="round"/></svg>`
+        bg: "linear-gradient(135deg, #fefce8, #fef08a)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 9v6M17 19l4 4M63 19l-4 4M11 38h6M63 38h6" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round"/><path d="M40 19c-10 0-17 7-17 17 0 6 3 11 8 15v7h18v-7c5-4 8-9 8-15 0-10-7-17-17-17z" fill="#fde047" stroke="#d97706" stroke-width="2.8"/><path d="M35 37c0-3 2-5 5-5s5 2 5 5c0 4-5 5-5 9" stroke="#b45309" stroke-width="2.6" stroke-linecap="round"/><rect x="31" y="59" width="18" height="7" rx="3" fill="#64748b"/></svg>`
       },
       start: {
-        bg: "#fef2f2",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M34 10c10 4 16 14 14 26l-12 12c-12 2-22-4-26-14l24-24z" fill="#fecaca" stroke="#dc2626" stroke-width="3"/><circle cx="37" cy="27" r="4" fill="#dc2626"/><path d="M14 48l-4 6 6-4" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/></svg>`
+        bg: "linear-gradient(135deg, #fef2f2, #fee2e2)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M47 12c12 4 19 16 17 31L48 59c-15 2-27-5-31-17L47 12z" fill="#ef4444" stroke="#b91c1c" stroke-width="2.5"/><circle cx="48" cy="31" r="6" fill="#e0f2fe" stroke="#b91c1c" stroke-width="2.5"/><path d="M22 49l-9 17 17-9-8-8z" fill="#f97316"/><path d="M20 58l-8 10 10-8" fill="#fde047"/></svg>`
       },
       choice: {
-        bg: "#fdf4ff",
-        svg: `<svg viewBox="0 0 64 64" fill="none"><path d="M32 14v36M14 24h36" stroke="#9333ea" stroke-width="3" stroke-linecap="round"/><path d="M10 38l8-14 8 14H10zM38 38l8-14 8 14H38z" fill="#f3e8ff" stroke="#9333ea" stroke-width="2.5" stroke-linejoin="round"/></svg>`
+        bg: "linear-gradient(135deg, #fdf4ff, #f3e8ff)",
+        svg: `<svg viewBox="0 0 80 80" fill="none"><path d="M40 14v50M26 64h28" stroke="#7e22ce" stroke-width="3.5" stroke-linecap="round"/><path d="M17 26h46" stroke="#9333ea" stroke-width="3.5" stroke-linecap="round"/><path d="M17 26l-7 18h14l-7-18z" fill="#e9d5ff" stroke="#7e22ce" stroke-width="2.2"/><path d="M63 26l-7 18h14l-7-18z" fill="#c084fc" stroke="#7e22ce" stroke-width="2.2"/><circle cx="40" cy="26" r="4" fill="#f59e0b"/></svg>`
       }
     };
 
@@ -2084,6 +2360,160 @@
       if (p.includes("giới") || p.includes("liên")) return "pos-prep";
       return "";
     }
+
+    /********************************************************************
+     * TỪ ĐIỂN BỘ THỦ KHANG HY CHÍNH XÁC & TỪ ĐIỂN TRA NHANH HSK 1–2
+     ********************************************************************/
+    const CHAR_RADICALS_DB = {
+      "准": { py: "zhǔn", rad: "冫", radName: "Lưỡng chấm thủy (băng)", strokes: 10, struct: "Trái – Phải (左右)", parts: "冫 (Lưỡng chấm thủy) + 隹 (Chuy - chim đuôi ngắn)", meaning: "chuẩn mực, chính xác", explain: "Bộ 冫 (2 nét, băng giá phẳng như mặt thước) + 隹 (biểu âm). Lưu ý phân biệt 冫 (2 nét) với 氵 (3 nét)." },
+      "备": { py: "bèi", rad: "夂", radName: "Truy (bước chậm)", strokes: 8, struct: "Trên – Dưới (上下)", parts: "夂 (Truy - bước chân) + 田 (Điền - ruộng)", meaning: "chuẩn bị, dự phòng", explain: "Trên 夂 (người đi) + Dưới 田 (ruộng): ra đồng chuẩn bị mùa vụ." },
+      "已": { py: "yǐ", rad: "己", radName: "Kỷ (tự thân)", strokes: 3, struct: "Độc thể (独体字)", parts: "Chữ độc thể 3 nét", meaning: "đã, qua rồi", explain: "Phân biệt chuẩn Giáo trình Hán ngữ: 已 (hở một nửa), 己 (hở hoàn toàn), 巳 (kín hoàn toàn)." },
+      "经": { py: "jīng", rad: "纟", radName: "Mịch (sợi tơ)", strokes: 8, struct: "Trái – Phải (左右)", parts: "纟 (Mịch - tơ lụa) + 圣 (Đất/khung dệt)", meaning: "trải qua, kinh qua", explain: "Bộ 纟 bên trái chỉ sợi tơ dọc khung dệt ➔ quá trình đã đi qua." },
+      "服": { py: "fú", rad: "月", radName: "Nguyệt / Nhục", strokes: 8, struct: "Trái – Phải (左右)", parts: "月 (Nhục - thân thể) + 卩 (Tiết) + 又 (Hựu - tay)", meaning: "quần áo, phục vụ", explain: "Bộ 月 ở đây mang nghĩa thân thể (biến thể chữ 肉): mặc áo lên người / phục tùng." },
+      "务": { py: "wù", rad: "力", radName: "Lực (sức lực)", strokes: 5, struct: "Trên – Dưới (上下)", parts: "夂 (Truy) + 力 (Lực - sức mạnh)", meaning: "nhiệm vụ, công việc", explain: "Dưới là bộ 力 (bỏ sức lực ra làm nhiệm vụ)." },
+      "员": { py: "yuán", rad: "口", radName: "Khẩu (miệng)", strokes: 7, struct: "Trên – Dưới (上下)", parts: "口 (Khẩu - miệng) + 贝 (Bối - tiền/tài sản)", meaning: "nhân viên, thành viên", explain: "Trên 口 dưới 贝: người làm công việc giao tiếp/thu ngân." },
+      "便": { py: "pián/biàn", rad: "亻", radName: "Nhân đứng (người)", strokes: 9, struct: "Trái – Phải (左右)", parts: "亻 (Nhân đứng) + 更 (Canh - thay đổi)", meaning: "rẻ (pián), thuận tiện (biàn)", explain: "Bộ 亻 (người) + 更 (sửa đổi): con người điều chỉnh cho thuận tiện, giá phải chăng." },
+      "宜": { py: "yí", rad: "宀", radName: "Miên (mái nhà)", strokes: 8, struct: "Trên – Dưới (上下)", parts: "宀 (Miên - mái nhà) + 且 (Thả - bàn thờ/đặt để)", meaning: "thích hợp, phải chăng", explain: "Trong nhà (宀) sắp xếp ngăn nắp (且) ➔ thích hợp, rẻ." },
+      "离": { py: "lí", rad: "禸", radName: "Nhựu (dấu chân thú)", strokes: 10, struct: "Trên – Dưới (上下)", parts: "亠 (Đầu) + 凶 (Hung) + 禸 (Nhựu)", meaning: "cách xa, rời khỏi", explain: "Bộ 禸 ở đáy tượng hình thú bước rời khỏi hang ➔ cách xa." },
+      "机": { py: "jī", rad: "木", radName: "Mộc (gỗ, cây)", strokes: 6, struct: "Trái – Phải (左右)", parts: "木 (Mộc - gỗ) + 几 (Kỷ - cái bàn nhỏ)", meaning: "máy móc, cơ hội", explain: "Bộ 木 (máy móc cổ làm bằng gỗ) + 几 (biểu âm)." },
+      "场": { py: "chǎng", rad: "土", radName: "Thổ (đất)", strokes: 6, struct: "Trái – Phải (左右)", parts: "土 (Thổ - đất) + 𠃓 (Dương giản lược)", meaning: "bãi đất, sân", explain: "Bộ 土 bên trái chỉ vùng đất rộng phẳng (机场: sân bay)." },
+      "公": { py: "gōng", rad: "八", radName: "Bát (chia ra)", strokes: 4, struct: "Trên – Dưới (上下)", parts: "八 (Bát - chia đều) + 厶 (Tư - riêng tư)", meaning: "công cộng, chung", explain: "Lấy chữ 八 chia đều cái riêng (厶) thành của chung (公)." },
+      "共": { py: "gòng", rad: "八", radName: "Bát (chia/cùng)", strokes: 6, struct: "Trên – Dưới (上下)", parts: "廿 (hai tay chắp) + 八 (Bát)", meaning: "cộng, cùng chung", explain: "Nhiều bàn tay cùng chung sức làm việc." },
+      "汽": { py: "qì", rad: "氵", radName: "Tam chấm thủy (nước)", strokes: 7, struct: "Trái – Phải (左右)", parts: "氵 (Tam chấm thủy) + 气 (Khí - hơi)", meaning: "hơi nước, xe hơi", explain: "Bộ 氵 (3 chấm nước) + 气 (khí): hơi nước ➔ động cơ hơi / ô tô." },
+      "车": { py: "chē", rad: "车", radName: "Xa (xe cộ)", strokes: 4, struct: "Độc thể (独体字)", parts: "Chính là bộ Xa 车 (4 nét)", meaning: "xe", explain: "Viết theo thứ tự Giáo trình Hán ngữ: ngang ➔ phẩy gập ➔ ngang ➔ sổ." },
+      "小": { py: "xiǎo", rad: "小", radName: "Tiểu (nhỏ bé)", strokes: 3, struct: "Độc thể (独体字)", parts: "Chính là bộ Tiểu 小 (3 nét)", meaning: "nhỏ, bé", explain: "Quy tắc bút thuận: GIỮA trước HAI BÊN sau (sổ móc ➔ chấm trái ➔ chấm phải)." },
+      "时": { py: "shí", rad: "日", radName: "Nhật (mặt trời)", strokes: 7, struct: "Trái – Phải (左右)", parts: "日 (Nhật - mặt trời) + 寸 (Thốn - thước đo)", meaning: "giờ, thời gian", explain: "Bộ 日 bên trái: người xưa đo bóng mặt trời (日) bằng thước (寸) để tính giờ." },
+      "正": { py: "zhèng", rad: "止", radName: "Chỉ (dừng chân)", strokes: 5, struct: "Độc thể (独体字)", parts: "一 (một vạch đích) + 止 (Chỉ - bước chân dừng)", meaning: "ngay ngắn, đang", explain: "Chân bước dừng ngay ngắn tại vạch ➔ chính xác, đang." },
+      "在": { py: "zài", rad: "土", radName: "Thổ (đất)", strokes: 6, struct: "Bán bao vây (半包围)", parts: "𠂇 + 丨 + 土 (Thổ - đất)", meaning: "ở tại, đang", explain: "Có bộ 土 (mặt đất) ở dưới: đứng vững trên mặt đất ➔ đang tồn tại." },
+      "告": { py: "gào", rad: "口", radName: "Khẩu (miệng)", strokes: 7, struct: "Trên – Dưới (上下)", parts: "牛 (Ngưu - trâu, nét sổ không thò xuống) + 口 (Khẩu - miệng)", meaning: "báo cho biết, nói", explain: "Dưới là bộ 口 (miệng): mở miệng báo tin. Lưu ý phần trên viết như 牛 nhưng không thò đuôi." },
+      "诉": { py: "sù", rad: "讠", radName: "Ngôn (lời nói)", strokes: 7, struct: "Trái – Phải (左右)", parts: "讠 (Ngôn - lời nói) + 斥 (Xích - trình bày)", meaning: "kể, nói cho biết", explain: "Bộ 讠 (Ngôn, 2 nét) luôn nằm bên trái để chỉ các từ liên quan đến lời nói." },
+      "介": { py: "jiè", rad: "人", radName: "Nhân (người)", strokes: 4, struct: "Trên – Dưới (上下)", parts: "人 (Nhân - người) + 丨丨 (ranh giới)", meaning: "ở giữa, giới thiệu", explain: "Trên là Nhân (人) che hai nét đứng bên dưới: người đứng giữa kết nối." },
+      "绍": { py: "shào", rad: "纟", radName: "Mịch (sợi tơ)", strokes: 8, struct: "Trái – Phải (左右)", parts: "纟 (Mịch - sợi tơ) + 召 (Triệu = 刀 Đao + 口 Khẩu)", meaning: "nối tiếp, giới thiệu", explain: "Bộ 纟 kết nối sợi dây liên lạc giữa hai người." },
+      "意": { py: "yì", rad: "心", radName: "Tâm (trái tim)", strokes: 13, struct: "Trên – Dưới (上下)", parts: "音 (Âm = 立 Lập + 日 Nhật) + 心 (Tâm - trái tim)", meaning: "ý nghĩa, tâm ý", explain: "Âm thanh (音) phát ra từ trái tim (心) chính là ý muốn nói (意)." },
+      "思": { py: "sī", rad: "心", radName: "Tâm (trái tim)", strokes: 9, struct: "Trên – Dưới (上下)", parts: "田 (Điền - não bộ) + 心 (Tâm - trái tim)", meaning: "suy nghĩ, nhớ", explain: "Đầu óc (田) và trái tim (心) cùng làm việc ➔ suy nghĩ, ý tứ." },
+      "开": { py: "kāi", rad: "廾", radName: "Củng (hai tay chắp)", strokes: 4, struct: "Độc thể (独体字)", parts: "一 + 廾 (Củng - hai tay)", meaning: "mở, bắt đầu", explain: "Hai tay đẩy chốt cửa mở ra. Chú ý hai nét ngang viết trước, phẩy và sổ viết sau." },
+      "始": { py: "shǐ", rad: "女", radName: "Nữ (phụ nữ)", strokes: 8, struct: "Trái – Phải (左右)", parts: "女 (Nữ - phụ nữ) + 台 (Thai = 厶 Tư + 口 Khẩu)", meaning: "bắt đầu, khởi đầu", explain: "Bộ 女 bên trái + 台 bên phải: nguồn gốc khởi đầu." },
+      "还": { py: "hái/huán", rad: "辶", radName: "Quai xước (bước đi)", strokes: 7, struct: "Bán bao vây (半包围)", parts: "不 (Bất - bên trong) + 辶 (Quai xước - bên ngoài)", meaning: "vẫn còn, hay là, trả", explain: "Quy tắc bút thuận Giáo trình Hán ngữ: viết phần trong (不) TRƯỚC, bộ Quai xước (辶) viết SAU CÙNG." },
+      "是": { py: "shì", rad: "日", radName: "Nhật (mặt trời)", strokes: 9, struct: "Trên – Dưới (上下)", parts: "日 (Nhật - mặt trời) + 一 + 止 (chân ngay thẳng)", meaning: "là, đúng", explain: "Dưới ánh mặt trời (日) mọi thứ ngay thẳng rõ ràng (正 biến thể) ➔ đúng, là." },
+      // Các chữ HSK 1-2 hay gặp trong ví dụ & hội thoại
+      "我": { py: "wǒ", rad: "戈", radName: "Qua (cây giáo)", meaning: "tôi, mình", explain: "Bộ 戈 (vũ khí cầm tay) bảo vệ bản thân." },
+      "你": { py: "nǐ", rad: "亻", radName: "Nhân đứng", meaning: "bạn, anh/chị", explain: "Bộ 亻 (người) + 尔 (bạn)." },
+      "他": { py: "tā", rad: "亻", radName: "Nhân đứng", meaning: "anh ấy, ông ấy", explain: "Bộ 亻 (người) + 也." },
+      "们": { py: "men", rad: "亻", radName: "Nhân đứng", meaning: "các, chúng (số nhiều)", explain: "Bộ 亻 (người) + 门 (cửa): nhiều người đứng trước cửa." },
+      "好": { py: "hǎo", rad: "女", radName: "Nữ (phụ nữ)", meaning: "tốt, khỏe, xong", explain: "Bộ 女 (mẹ) + 子 (con): mẹ bế con là điều tốt đẹp." },
+      "晚": { py: "wǎn", rad: "日", radName: "Nhật (mặt trời)", meaning: "buổi tối, muộn", explain: "Bộ 日 (mặt trời) + 免: mặt trời lặn khuất." },
+      "饭": { py: "fàn", rad: "饣", radName: "Thực (ăn uống)", meaning: "cơm, bữa ăn", explain: "Bộ 饣 (thức ăn) + 反." },
+      "早": { py: "zǎo", rad: "日", radName: "Nhật (mặt trời)", meaning: "sớm, buổi sáng", explain: "Bộ 日 (mặt trời) nhô lên trên chữ 十." },
+      "吃": { py: "chī", rad: "口", radName: "Khẩu (miệng)", meaning: "ăn", explain: "Bộ 口 (miệng) + 乞: đưa đồ vào miệng ăn." },
+      "看": { py: "kàn", rad: "目", radName: "Mục (con mắt)", meaning: "nhìn, xem, đọc", explain: "Tay (手 biến thể) che trên Bộ 目 (mắt) để nhìn xa." },
+      "电": { py: "diàn", rad: "田", radName: "Điền / tia sét", meaning: "điện, tia chớp", explain: "Hình tia chớp xuyên qua đám mây." },
+      "话": { py: "huà", rad: "讠", radName: "Ngôn (lời nói)", meaning: "lời nói, thoại", explain: "Bộ 讠 (lời nói) + 舌 (cái lưỡi)." },
+      "影": { py: "yǐng", rad: "彡", radName: "Sam (tia sáng/lông)", meaning: "bóng, phim ảnh", explain: "景 (cảnh sáng) + Bộ 彡 (tia chiếu bóng)." },
+      "衣": { py: "yī", rad: "衣", radName: "Y (quần áo)", meaning: "áo, quần áo", explain: "Tượng hình cổ áo và hai vạt áo." },
+      "买": { py: "mǎi", rad: "乙/乛", radName: "Ất", meaning: "mua", explain: "Nét móc trên 头 (đầu/hàng) ➔ đi mua." },
+      "水": { py: "shuǐ", rad: "水", radName: "Thủy (nước)", meaning: "nước", explain: "Dòng nước chảy ở giữa và tia nước hai bên." },
+      "果": { py: "guǒ", rad: "木", radName: "Mộc (cây)", meaning: "quả, kết quả", explain: "Quả tròn (田) mọc trên ngọn cây (木)." },
+      "坐": { py: "zuò", rad: "土", radName: "Thổ (đất)", meaning: "ngồi, đi (xe/tàu)", explain: "Hai người (人 + 人) ngồi trên đất (土)." },
+      "出": { py: "chū", rad: "凵", radName: "Khảm (há miệng)", meaning: "ra ngoài, xuất", explain: "Hai ngọn núi xếp chồng bước ra ngoài." },
+      "差": { py: "chāi/chà", rad: "工", radName: "Công (công việc)", meaning: "công tác (chāi), kém (chà)", explain: "Bộ 工 ở dưới: được phái đi làm công việc." },
+      "会": { py: "huì", rad: "人", radName: "Nhân (người)", meaning: "họp, biết, sẽ", explain: "Bộ 人 (mái che tụ họp) + 云." },
+      "议": { py: "yì", rad: "讠", radName: "Ngôn (lời nói)", meaning: "bàn bạc, hội nghị", explain: "Bộ 讠 (lời nói) + 义: nói bàn việc nghĩa/công việc." },
+      "资": { py: "zī", rad: "贝", radName: "Bối (tiền/tài sản)", meaning: "tài liệu, vốn", explain: "次 + Bộ 贝 (tiền tài)." },
+      "料": { py: "liào", rad: "斗", radName: "Đấu (dụng cụ đong)", meaning: "vật liệu, tài liệu", explain: "米 (gạo) + Bộ 斗 (cái đấu đong lường)." },
+      "客": { py: "kè", rad: "宀", radName: "Miên (mái nhà)", meaning: "khách", explain: "Bộ 宀 (nhà) + 各: người từ ngoài đến nhà là khách." },
+      "户": { py: "hù", rad: "户", radName: "Hộ (cánh cửa/hộ)", meaning: "khách hàng, hộ gia đình", explain: "Tượng hình một cánh cửa nhà." },
+      "新": { py: "xīn", rad: "斤", radName: "Cân (cái rìu)", meaning: "mới", explain: "Chặt gỗ (木) bằng rìu (斤) lấy gỗ mới." },
+      "菜": { py: "cài", rad: "艹", radName: "Thảo (cỏ cây)", meaning: "rau, món ăn", explain: "Bộ 艹 (thực vật) + 采 (hái)." },
+      "家": { py: "jiā", rad: "宀", radName: "Miên (mái nhà)", meaning: "nhà, gia đình", explain: "Bộ 宀 (mái nhà) + 豕 (con lợn): xưa nuôi lợn dưới mái nhà là thành gia đình." },
+      "明": { py: "míng", rad: "日", radName: "Nhật (mặt trời)", meaning: "sáng, ngày mai", explain: "Bộ 日 (mặt trời) + 月 (mặt trăng) cùng chiếu sáng." },
+      "天": { py: "tiān", rad: "大", radName: "Đại (to lớn)", meaning: "trời, ngày", explain: "Trên đầu người lớn (大) là bầu trời (一)." },
+      "昨": { py: "zuó", rad: "日", radName: "Nhật (mặt trời)", meaning: "hôm qua", explain: "Bộ 日 (ngày) + 乍." },
+      "今": { py: "jīn", rad: "人", radName: "Nhân", meaning: "hôm nay, hiện tại", explain: "Bộ 人 (mái che) tụ về hiện tại." },
+      "去": { py: "qù", rad: "厶", radName: "Tư", meaning: "đi", explain: "Đất (土) + 厶: rời chỗ đi." },
+      "来": { py: "lái", rad: "木", radName: "Mộc / lúa", meaning: "đến, tới", explain: "Hình cây lúa mì mang tới." },
+      "到": { py: "dào", rad: "刂", radName: "Đao đứng", meaning: "đến, tới nơi", explain: "至 (đến) + Bộ 刂 (đao)." },
+      "远": { py: "yuǎn", rad: "辶", radName: "Sước (bước đi)", meaning: "xa", explain: "Bộ 辶 (đi đường) + 元: đi một đoạn đường dài là xa." },
+      "近": { py: "jìn", rad: "辶", radName: "Sước (bước đi)", meaning: "gần", explain: "Bộ 辶 (đi đường) + 斤." },
+      "快": { py: "kuài", rad: "忄", radName: "Tâm đứng (tâm trạng)", meaning: "nhanh, vui vẻ", explain: "Bộ 忄 (tâm) + 夬: lòng vui phấn chấn ➔ nhanh." },
+      "贵": { py: "guì", rad: "贝", radName: "Bối (tiền bạc)", meaning: "đắt, quý", explain: "Trung tâm có chữ 贝 (tiền của) ➔ đắt giá." },
+      "宾": { py: "bīn", rad: "宀", radName: "Miên (mái nhà)", meaning: "khách quý", explain: "Bộ 宀 (nhà) + 兵 (lược): đón khách vào nhà." },
+      "馆": { py: "guǎn", rad: "饣", radName: "Thực (ăn/ở)", meaning: "quán, khách sạn", explain: "Bộ 饣 + 官: nơi ăn nghỉ, khách sạn." },
+      "铁": { py: "tiě", rad: "钅", radName: "Kim (kim loại)", meaning: "sắt (地铁: tàu điện ngầm)", explain: "Bộ 钅 (kim loại) + 失." },
+      "地": { py: "dì", rad: "土", radName: "Thổ (đất)", meaning: "đất (地铁: đường sắt dưới đất)", explain: "Bộ 土 (đất) + 也." },
+      "打": { py: "dǎ", rad: "扌", radName: "Thủ (bàn tay)", meaning: "đánh, gọi (điện thoại)", explain: "Bộ 扌 (tay) + 丁: dùng tay bấm số gọi." },
+      "字": { py: "zì", rad: "子", radName: "Tử (con cái)", meaning: "chữ viết", explain: "Bộ 宀 (nhà) + 子 (con): sinh sôi chữ nghĩa." },
+      "汉": { py: "hàn", rad: "氵", radName: "Thủy (nước)", meaning: "người Hán, chữ Hán", explain: "Bộ 氵 (sông Hán Thủy) + 又." },
+      "书": { py: "shū", rad: "乙/乛", radName: "Ất", meaning: "sách", explain: "Tượng hình cuốn sách xếp ngay ngắn." },
+      "司": { py: "sī", rad: "口", radName: "Khẩu", meaning: "công ty (公司), phụ trách", explain: "Bộ 口 (mệnh lệnh) quản lý công việc." },
+      "理": { py: "lǐ", rad: "王", radName: "Ngọc / Vương", meaning: "quản lý (经理: giám đốc)", explain: "Bộ 王 (ngọc quý) + 里: mài giũa ngọc cho có trật tự." },
+      "帮": { py: "bāng", rad: "巾", radName: "Cân (khăn vải)", meaning: "giúp đỡ", explain: "邦 (nước) + Bộ 巾: che chở, giúp đỡ." },
+      "了": { py: "le", rad: "乛", radName: "Quyết", meaning: "rồi (trợ từ hoàn thành)", explain: "Nét đơn giản biểu thị việc đã xong." },
+      "的": { py: "de", rad: "白", radName: "Bạch (trắng)", meaning: "của (trợ từ sở hữu)", explain: "Bộ 白 + 勺." },
+      "吗": { py: "ma", rad: "口", radName: "Khẩu (miệng)", meaning: "không? (trợ từ nghi vấn)", explain: "Bộ 口 (miệng hỏi) + 马 (mượn âm mã)." },
+      "呢": { py: "ne", rad: "口", radName: "Khẩu (miệng)", meaning: "đấy, nhé, thế còn?", explain: "Bộ 口 (miệng) + 尼." },
+      "吧": { py: "ba", rad: "口", radName: "Khẩu (miệng)", meaning: "nhé, đi (đề nghị)", explain: "Bộ 口 (miệng) + 巴." },
+      "比": { py: "bǐ", rad: "比", radName: "Tỷ (so sánh)", meaning: "so với", explain: "Hai người đứng cạnh nhau so cao thấp." },
+      "从": { py: "cóng", rad: "人", radName: "Nhân (người)", meaning: "từ (điểm xuất phát)", explain: "Hai chữ 人 đi nối đuôi nhau: đi theo, từ..." },
+      "给": { py: "gěi", rad: "纟", radName: "Mịch (sợi tơ)", meaning: "cho, gửi cho", explain: "Bộ 纟 + 合: trao sợi dây kết nối cho ai." },
+      "点": { py: "diǎn", rad: "灬", radName: "Hỏa (4 chấm lửa)", meaning: "giờ, chút ít", explain: "占 + Bộ 灬 (lửa): đốm lửa nhỏ ➔ điểm, giờ." },
+      "分": { py: "fēn", rad: "刀", radName: "Đao (con dao)", meaning: "phút, chia", explain: "Bộ 八 (chia) + 刀 (dao): dùng dao chia phần." },
+      "钟": { py: "zhōng", rad: "钅", radName: "Kim (kim loại)", meaning: "đồng hồ, chuông, phút", explain: "Bộ 钅 (kim loại) + 中: chuông đồng." }
+    };
+
+    const MINI_DICT_DB = {
+      "晚饭": { py: "wǎnfàn", pos: "Danh từ", meaning: "bữa tối", usage: "准备晚饭 (chuẩn bị bữa tối), 吃晚饭 (ăn tối)." },
+      "早饭": { py: "zǎofàn", pos: "Danh từ", meaning: "bữa sáng", usage: "吃早饭 (ăn sáng)." },
+      "电影": { py: "diànyǐng", pos: "Danh từ", meaning: "phim điện ảnh", usage: "看电影 (xem phim)." },
+      "衣服": { py: "yīfu", pos: "Danh từ", meaning: "quần áo", usage: "这件衣服 (bộ quần áo này)." },
+      "水果": { py: "shuǐguǒ", pos: "Danh từ", meaning: "trái cây, hoa quả", usage: "买水果 (mua trái cây)." },
+      "超市": { py: "chāoshì", pos: "Danh từ", meaning: "siêu thị", usage: "去超市 (đi siêu thị)." },
+      "商店": { py: "shāngdiàn", pos: "Danh từ", meaning: "cửa hàng", usage: "这家商店 (cửa hàng này)." },
+      "宾馆": { py: "bīnguǎn", pos: "Danh từ", meaning: "khách sạn", usage: "住宾馆 (ở khách sạn)." },
+      "出租车": { py: "chūzūchē", pos: "Danh từ", meaning: "xe taxi", usage: "坐出租车 (đi taxi)." },
+      "地铁": { py: "dìtiě", pos: "Danh từ", meaning: "tàu điện ngầm", usage: "坐地铁 (đi tàu điện ngầm)." },
+      "公司": { py: "gōngsī", pos: "Danh từ", meaning: "công ty", usage: "在公司 (ở công ty), 到公司 (đến công ty)." },
+      "会议": { py: "huìyì", pos: "Danh từ", meaning: "cuộc họp, hội nghị", usage: "开会 / 会议开始 (cuộc họp bắt đầu)." },
+      "资料": { py: "zīliào", pos: "Danh từ", meaning: "tài liệu, tư liệu", usage: "会议资料 (tài liệu cuộc họp)." },
+      "客户": { py: "kèhù", pos: "Danh từ", meaning: "khách hàng", usage: "给客户打电话 (gọi điện cho khách hàng)." },
+      "同事": { py: "tóngshì", pos: "Danh từ", meaning: "đồng nghiệp", usage: "新同事 (đồng nghiệp mới)." },
+      "经理": { py: "jīnglǐ", pos: "Danh từ", meaning: "giám đốc, quản lý", usage: "王经理 (Giám đốc Vương)." },
+      "出差": { py: "chūchāi", pos: "Động từ", meaning: "đi công tác", usage: "去北京出差 (đi Bắc Kinh công tác)." },
+      "打电话": { py: "dǎ diànhuà", pos: "Động từ", meaning: "gọi điện thoại", usage: "给 + Ai + 打电话." },
+      "开会": { py: "kāihuì", pos: "Động từ", meaning: "họp, mở cuộc họp", usage: "正在开会呢 (đang họp đấy)." },
+      "汉字": { py: "Hànzì", pos: "Danh từ", meaning: "chữ Hán", usage: "这个汉字 (chữ Hán này)." },
+      "中文": { py: "Zhōngwén", pos: "Danh từ", meaning: "tiếng Trung", usage: "中文书 (sách tiếng Trung)." },
+      "足球": { py: "zúqiú", pos: "Danh từ", meaning: "bóng đá", usage: "足球比赛 (trận bóng đá)." },
+      "比赛": { py: "bǐsài", pos: "Danh từ", meaning: "trận đấu, thi đấu", usage: "比赛开始了 (trận đấu bắt đầu rồi)." },
+      "房间": { py: "fángjiān", pos: "Danh từ", meaning: "căn phòng", usage: "在房间里 (ở trong phòng)." },
+      "电视": { py: "diànshì", pos: "Danh từ", meaning: "tivi", usage: "看电视 (xem tivi)." },
+      "走路": { py: "zǒulù", pos: "Động từ", meaning: "đi bộ", usage: "走路十五分钟 (đi bộ 15 phút)." },
+      "分钟": { py: "fēnzhōng", pos: "Danh từ", meaning: "phút", usage: "二十分钟 (20 phút)." },
+      "明天": { py: "míngtiān", pos: "Danh từ", meaning: "ngày mai", usage: "明天上午 (sáng mai)." },
+      "今天": { py: "jīntiān", pos: "Danh từ", meaning: "hôm nay", usage: "今天下午 (chiều nay)." },
+      "昨天": { py: "zuótiān", pos: "Danh từ", meaning: "hôm qua", usage: "昨天晚上 (tối hôm qua)." },
+      "上午": { py: "shàngwǔ", pos: "Danh từ", meaning: "buổi sáng", usage: "上午九点 (9 giờ sáng)." },
+      "下午": { py: "xiàwǔ", pos: "Danh từ", meaning: "buổi chiều", usage: "下午再说 (chiều hãy nói)." },
+      "晚上": { py: "wǎnshang", pos: "Danh từ", meaning: "buổi tối", usage: "今天晚上 (tối nay)." },
+      "一点儿": { py: "yìdiǎnr", pos: "Số lượng", meaning: "một chút, một ít", usage: "便宜一点儿 (rẻ hơn một chút)." },
+      "大家": { py: "dàjiā", pos: "Đại từ", meaning: "mọi người", usage: "给大家介绍 (giới thiệu với mọi người)." },
+      "东西": { py: "dōngxi", pos: "Danh từ", meaning: "đồ vật, đồ đạc", usage: "买东西 (mua đồ)." },
+      "产品": { py: "chǎnpǐn", pos: "Danh từ", meaning: "sản phẩm", usage: "新产品 (sản phẩm mới)." },
+      "建议": { py: "jiànyì", pos: "Động/Danh", meaning: "đề xuất, kiến nghị", usage: "我建议坐地铁 (tôi đề xuất đi tàu điện ngầm)." },
+      "出发": { py: "chūfā", pos: "Động từ", meaning: "xuất phát", usage: "七点出发 (7 giờ xuất phát)." },
+      "结束": { py: "jiéshù", pos: "Động từ", meaning: "kết thúc", usage: "会议十一点结束 (cuộc họp 11h kết thúc)." },
+      "工作": { py: "gōngzuò", pos: "Động/Danh", meaning: "làm việc, công việc", usage: "在公司工作 (làm việc ở công ty)." },
+      "而且": { py: "érqiě", pos: "Liên từ", meaning: "hơn nữa, và lại", usage: "快，而且便宜 (nhanh, hơn nữa lại rẻ)." },
+      "好吃": { py: "hǎochī", pos: "Tính từ", meaning: "ngon (đồ ăn)", usage: "好吃的菜 (món ăn ngon)." },
+      "起床": { py: "qǐchuáng", pos: "Động từ", meaning: "thức dậy, dậy", usage: "快起床吧 (mau dậy đi)." },
+      "外面": { py: "wàimiàn", pos: "Danh từ", meaning: "bên ngoài", usage: "去外面吃 (ra ngoài ăn)." },
+      "什么": { py: "shénme", pos: "Đại từ", meaning: "cái gì", usage: "是什么意思 (là ý gì?)." },
+      "北京": { py: "Běijīng", pos: "Danh từ", meaning: "Bắc Kinh", usage: "去北京 (đi Bắc Kinh)." },
+      "上海": { py: "Shànghǎi", pos: "Danh từ", meaning: "Thượng Hải", usage: "去上海 (đi Thượng Hải)." },
+      "学校": { py: "xuéxiào", pos: "Danh từ", meaning: "trường học", usage: "在学校 (ở trường)." },
+      "帮": { py: "bāng", pos: "Động từ", meaning: "giúp đỡ", usage: "你帮我 (bạn giúp tôi)." },
+      "比": { py: "bǐ", pos: "Giới từ", meaning: "so với", usage: "A 比 B + Tính từ." },
+      "正在": { py: "zhèngzài", pos: "Phó từ", meaning: "đang", usage: "正在开会呢." }
+    };
 
     /********************************************************************
      * DỮ LIỆU BÀI HỌC MẶC ĐỊNH (ĐẦY ĐỦ 7 THÀNH PHẦN CHO MỖI TỪ VỰNG)
@@ -2764,22 +3194,20 @@
 
     function getDueVocabList() {
       const now = Date.now();
-      return currentLesson.vocab.filter(v => {
+      return getActiveVocabList().filter(v => {
         const card = getSrsCard(v.hanzi);
         return card.nextReviewAt === 0 || card.nextReviewAt <= now;
       });
     }
 
     function pickNextReminderWord() {
-      const now = Date.now();
-      const sorted = [...currentLesson.vocab].sort((a, b) => {
+      const sorted = [...getActiveVocabList()].sort((a, b) => {
         const ca = getSrsCard(a.hanzi);
         const cb = getSrsCard(b.hanzi);
         const dueA = ca.nextReviewAt === 0 ? 0 : ca.nextReviewAt;
         const dueB = cb.nextReviewAt === 0 ? 0 : cb.nextReviewAt;
         return dueA - dueB;
       });
-      // Tránh lặp lại đúng từ vừa nhắc nếu còn từ khác
       if (sorted.length > 1 && currentReminderVocab && sorted[0].hanzi === currentReminderVocab.hanzi) {
         return sorted[1];
       }
@@ -3006,9 +3434,24 @@
     function renderPronunFeedbackHtml(res) {
       if (!res) return "";
       const meta = getPronunRatingMeta(res.score);
+      const okCount = res.tokens.filter(t => t.ok).length;
+      const totalCount = res.tokens.length;
+      const missedChars = res.tokens.filter(t => !t.ok).map(t => t.ch);
       const diffHtml = res.tokens
         .map(t => `<span class="${t.ok ? "char-ok" : "char-miss"}">${t.ch}</span>`)
         .join("");
+
+      let coaching = "";
+      if (res.score >= 90) {
+        coaching = `✅ Nhận xét: Rất chuẩn! Bạn phát âm rõ ràng (${okCount}/${totalCount} chữ khớp chính xác).`;
+      } else if (res.score >= 75) {
+        coaching = `👍 Nhận xét: Đọc khá tốt (${okCount}/${totalCount} chữ đúng). Chú ý nhấn rõ lại các chữ tô đỏ: ${missedChars.join("、") || "thanh điệu"}.`;
+      } else if (res.score > 0) {
+        coaching = `🔄 Nhận xét: Mới đúng ${okCount}/${totalCount} chữ. Cần luyện lại chữ: <strong>${missedChars.slice(0, 6).join("、")}</strong> — hãy bấm 🔊 Nghe chậm rồi đọc tách từng âm.`;
+      } else {
+        coaching = `⚠️ Chưa nhận diện được âm tiếng Trung khớp với câu mẫu. Hãy đọc to, chậm, rõ thanh điệu gần micro hơn.`;
+      }
+
       return `
         <div class="pronun-top-row">
           <span>${meta.label}</span>
@@ -3016,98 +3459,204 @@
         </div>
         <div class="pronun-diff-line zh-text">${diffHtml}</div>
         <div class="pronun-heard">🎤 Máy nhận được: “<span class="zh-text">${res.heard || "(Không nghe rõ tiếng Trung)"}</span>”</div>
+        <div style="font-size:0.78rem; color:#334155; margin-top:4px; padding-top:4px; border-top:1px dashed rgba(0,0,0,0.1);">${coaching}</div>
+      `;
+    }
+
+    function renderPronunDiagnosticHtml(errCode) {
+      let reason = "Chưa thu được giọng nói tiếng Trung.";
+      let tip = "Bấm nút 🎤 lại và đọc to, rõ thanh điệu gần micro (cách khoảng 15–20cm).";
+      if (errCode === "not-allowed" || errCode === "service-not-allowed") {
+        reason = "Trình duyệt hoặc thiết bị đang chặn quyền Micro / Nhận diện giọng nói.";
+        tip = "Trên iPhone 17: mở bằng Safari và bật <strong>Cài đặt ➔ Cài đặt chung ➔ Bàn phím ➔ Bật Đọc chính tả</strong>. Trên Surface Pro 8: bấm biểu tượng 🔒 bên trái thanh địa chỉ ➔ Cho phép Micro.";
+      } else if (errCode === "network") {
+        reason = "Lỗi kết nối tới bộ nhận diện giọng nói của trình duyệt (thường gặp khi mạng yếu hoặc Edge chặn dịch vụ Speech).";
+        tip = "Hãy kiểm tra mạng Wi-Fi hoặc thử mở link bằng trình duyệt <strong>Chrome</strong> (trên Surface Pro 8) / <strong>Safari</strong> (trên iPhone 17).";
+      } else if (errCode === "unsupported") {
+        reason = "Trình duyệt này chưa hỗ trợ API nhận diện giọng nói tiếng Trung.";
+        tip = "Hãy mở web bằng <strong>Safari trên iPhone 17</strong> hoặc <strong>Chrome / Edge trên Surface Pro 8</strong>.";
+      }
+      return `
+        <div class="pronun-top-row">
+          <span style="color:#b45309;">⚠️ Không thể chấm điểm đọc</span>
+          <span class="pronun-score-pill" style="background:#d97706;">Thử lại</span>
+        </div>
+        <div style="font-size:0.8rem; color:#334155; margin-top:2px;"><strong>Nguyên nhân:</strong> ${reason}</div>
+        <div style="font-size:0.78rem; color:#475569; margin-top:3px;">💡 <strong>Cách khắc phục:</strong> ${tip}</div>
       `;
     }
 
     function savePronunResult(key, targetText, heardText, confidence) {
       const res = evaluatePronunciation(targetText, heardText, confidence);
       pronunScores[key] = { ...res, target: targetText, updatedAt: Date.now() };
+      // Giới hạn tối đa 60 kết quả điểm chữ (< 8 KB) — tuyệt đối không lưu file ghi âm
+      const keys = Object.keys(pronunScores);
+      if (keys.length > 60) {
+        keys.sort((a, b) => (pronunScores[a].updatedAt || 0) - (pronunScores[b].updatedAt || 0));
+        keys.slice(0, keys.length - 60).forEach(k => delete pronunScores[k]);
+      }
       localStorage.setItem(STORAGE_KEY_PRONUN, JSON.stringify(pronunScores));
       updateScoresAndTodayStatus();
+      updateStorageUsageDisplay();
       return pronunScores[key];
     }
 
-    function stopActiveRecognition() {
+    let currentMicCallback = null;
+
+    function hideMicLiveBar() {
+      const bar = document.getElementById("micLiveBar");
+      if (bar) bar.classList.remove("open");
+    }
+
+    function stopActiveRecognition(abortMode = true) {
+      hideMicLiveBar();
       if (activeRecognition) {
-        try { activeRecognition.abort(); } catch (e) {}
-        activeRecognition = null;
+        try {
+          if (abortMode) activeRecognition.abort();
+          else activeRecognition.stop();
+        } catch (e) {}
+        if (abortMode) activeRecognition = null;
       }
-      if (activeMicBtn) {
+      if (abortMode && activeMicBtn) {
         activeMicBtn.classList.remove("listening");
         if (activeMicBtn.dataset.origLabel) activeMicBtn.textContent = activeMicBtn.dataset.origLabel;
         activeMicBtn = null;
       }
     }
 
-    function startPronunciationCheck({ targetText, storageKey, btnEl, onScored }) {
+    function startPronunciationCheck({ targetText, storageKey, btnEl, feedbackBoxEl = null, onScored }) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        showToast("Trình duyệt này chưa hỗ trợ chấm phát âm (hãy dùng Safari trên iPhone 17 hoặc Chrome/Edge trên Surface).");
+        if (feedbackBoxEl) {
+          feedbackBoxEl.className = "pronun-result visible retry";
+          feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("unsupported");
+        }
+        showToast("Trình duyệt này chưa hỗ trợ nhận diện giọng nói.");
         return;
       }
 
       if (activeMicBtn === btnEl && activeRecognition) {
-        stopActiveRecognition();
+        stopActiveRecognition(false);
         return;
       }
 
-      stopActiveRecognition();
+      stopActiveRecognition(true);
       try { window.speechSynthesis.cancel(); currentSpeechToken++; } catch (e) {}
 
       const rec = new SpeechRec();
       rec.lang = "zh-CN";
-      rec.interimResults = false;
+      rec.continuous = false;
+      rec.interimResults = true;
       rec.maxAlternatives = 3;
 
       activeRecognition = rec;
       activeMicBtn = btnEl;
+      currentMicCallback = onScored;
+
       if (btnEl) {
         if (!btnEl.dataset.origLabel) btnEl.dataset.origLabel = btnEl.textContent;
         btnEl.classList.add("listening");
-        btnEl.textContent = "🎙️ Đang nghe...";
+        btnEl.textContent = "⏹️ Chấm điểm";
       }
 
-      let gotResult = false;
+      if (feedbackBoxEl) {
+        feedbackBoxEl.className = "pronun-result visible";
+        feedbackBoxEl.innerHTML = `<div style="font-weight:700; color:#dc2626;">🎙️ Đang nghe bạn đọc (không lưu ghi âm)...</div><div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">Hãy đọc to rõ câu tiếng Trung, sau đó bấm <strong>⏹️ Dừng & Chấm</strong> hoặc chờ 1 giây để máy tự chấm điểm.</div>`;
+      }
+
+      const liveBar = document.getElementById("micLiveBar");
+      const liveTextEl = document.getElementById("micLiveInterim");
+      if (liveBar && liveTextEl) {
+        liveTextEl.textContent = `Mời đọc: “${targetText}”`;
+        liveBar.classList.add("open");
+      }
+
+      let finalized = false;
+      let latestInterim = "";
+      let latestConf = 0.82;
+      let lastErrorCode = null;
+
+      function finalizeWithBest(heard, conf) {
+        if (finalized) return;
+        finalized = true;
+        const saved = savePronunResult(storageKey, targetText, heard, conf);
+        stopActiveRecognition(true);
+        if (feedbackBoxEl) {
+          const meta = getPronunRatingMeta(saved.score);
+          feedbackBoxEl.className = `pronun-result visible ${meta.cls}`;
+          feedbackBoxEl.innerHTML = renderPronunFeedbackHtml(saved);
+        }
+        if (onScored) onScored(saved);
+        // Nếu phát âm chưa đạt 85đ, tự đọc lại chậm 1 lần để sửa âm (không lưu ghi âm)
+        if (saved.score > 0 && saved.score < 85 && appSettings.autoSpeakReminder) {
+          setTimeout(() => speakChinese(targetText), 350);
+        }
+      }
 
       rec.onresult = event => {
-        gotResult = true;
-        const resultList = event.results[0];
-        // Chọn phương án khớp tốt nhất trong top-3 alternatives (tránh nhầm từ đồng âm)
-        let bestHeard = resultList[0].transcript;
-        let bestConf = resultList[0].confidence || 0.85;
-        let bestEval = evaluatePronunciation(targetText, bestHeard, bestConf);
-
-        for (let k = 1; k < resultList.length; k++) {
-          const cand = resultList[k].transcript;
-          const candConf = resultList[k].confidence || 0.8;
-          const ev = evaluatePronunciation(targetText, cand, candConf);
-          if (ev.score > bestEval.score) {
-            bestHeard = cand;
-            bestConf = candConf;
-            bestEval = ev;
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const resultList = event.results[i];
+          if (resultList.isFinal) {
+            let bestHeard = resultList[0].transcript;
+            let bestConf = resultList[0].confidence || 0.85;
+            let bestEval = evaluatePronunciation(targetText, bestHeard, bestConf);
+            for (let k = 1; k < resultList.length; k++) {
+              const cand = resultList[k].transcript;
+              const candConf = resultList[k].confidence || 0.8;
+              const ev = evaluatePronunciation(targetText, cand, candConf);
+              if (ev.score > bestEval.score) {
+                bestHeard = cand;
+                bestConf = candConf;
+                bestEval = ev;
+              }
+            }
+            finalizeWithBest(bestHeard, bestConf);
+            return;
+          } else {
+            interim += resultList[0].transcript;
+            if (resultList[0].confidence) latestConf = resultList[0].confidence;
           }
         }
-
-        const saved = savePronunResult(storageKey, targetText, bestHeard, bestConf);
-        if (onScored) onScored(saved);
+        if (interim) {
+          latestInterim = interim;
+          if (liveTextEl) liveTextEl.textContent = `Đang nghe: “${interim}”`;
+          if (feedbackBoxEl) {
+            feedbackBoxEl.innerHTML = `<div style="font-weight:700; color:#dc2626;">🎙️ Đang nhận diện: <span class="zh-text" style="color:#0f172a;">“${interim}”</span></div>`;
+          }
+        }
       };
 
       rec.onerror = err => {
+        lastErrorCode = err.error;
+        if (latestInterim && !finalized) {
+          finalizeWithBest(latestInterim, latestConf);
+          return;
+        }
+        if (err.error !== "aborted" && feedbackBoxEl) {
+          feedbackBoxEl.className = "pronun-result visible retry";
+          feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml(err.error);
+        }
         if (err.error === "not-allowed" || err.error === "service-not-allowed") {
-          showToast("⚠️ Vui lòng cho phép quyền Micro trên iPhone/Surface để chấm điểm đọc!");
+          showToast("⚠️ Hãy bật Micro & 'Đọc chính tả' để chấm điểm đọc!");
         } else if (err.error === "no-speech") {
-          showToast("Không nghe thấy giọng nói, hãy bấm lại và đọc gần micro hơn.");
+          showToast("Chưa thu được tiếng nói — đọc to rõ hơn nhé.");
         } else if (err.error !== "aborted") {
           showToast("Lỗi micro: " + err.error);
         }
-        stopActiveRecognition();
+        stopActiveRecognition(true);
       };
 
       rec.onend = () => {
-        if (activeRecognition === rec) {
-          stopActiveRecognition();
-          if (!gotResult) {
-            // Đã xử lý ở onerror hoặc không có tiếng
+        if (!finalized && latestInterim) {
+          finalizeWithBest(latestInterim, latestConf);
+        } else {
+          if (!finalized && !lastErrorCode && feedbackBoxEl) {
+            feedbackBoxEl.className = "pronun-result visible retry";
+            feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("no-speech");
+          }
+          if (activeRecognition === rec) {
+            stopActiveRecognition(true);
           }
         }
       };
@@ -3115,10 +3664,18 @@
       try {
         rec.start();
       } catch (e) {
-        stopActiveRecognition();
+        stopActiveRecognition(true);
+        if (feedbackBoxEl) {
+          feedbackBoxEl.className = "pronun-result visible retry";
+          feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("not-allowed");
+        }
         showToast("Không khởi động được micro: " + e.message);
       }
     }
+
+    document.getElementById("btnStopAndScoreMic").addEventListener("click", () => {
+      stopActiveRecognition(false);
+    });
 
     /********************************************************************
      * TIỆN ÍCH CHUNG & CHẤM ĐIỂM
@@ -3317,22 +3874,250 @@
     });
 
     /********************************************************************
-     * BƯỚC 1: RENDER THẺ TỪ VỰNG TRỰC QUAN + CẤU TRÚC + QUIZLET
+     * BƯỚC 1: LỘ TRÌNH THÍCH ỨNG 5-7 TỪ/NGÀY + BỘ THỦ + TRA TỪ NHANH
      ********************************************************************/
+    let selectedQuotaMode = localStorage.getItem("hsk2_sc_quota_mode_v1") || "auto";
+    let selectedBatchIdx = parseInt(localStorage.getItem("hsk2_sc_batch_idx_v1") || "0", 10) || 0;
+
+    function getAdaptiveDailyQuota() {
+      if (selectedQuotaMode === "all") return currentLesson.vocab.length;
+      if (selectedQuotaMode === "5" || selectedQuotaMode === "6" || selectedQuotaMode === "7") {
+        return parseInt(selectedQuotaMode, 10);
+      }
+      // Chế độ Tự động (5–7 từ/ngày): xét mức độ thuộc từ cũ
+      const ratedWords = currentLesson.vocab.filter(v => getSrsCard(v.hanzi).lastRatedAt);
+      if (ratedWords.length < 3) return 5; // Mới học -> giữ 5 từ/ngày để nhớ chắc
+      const wellKnown = ratedWords.filter(v => {
+        const c = getSrsCard(v.hanzi);
+        return c.reps >= 1 && c.intervalMinutes >= 3 * 1440;
+      }).length;
+      const masteryRatio = wellKnown / ratedWords.length;
+      if (masteryRatio >= 0.85) return 7;
+      if (masteryRatio >= 0.6) return 6;
+      return 5;
+    }
+
+    function getVocabBatches() {
+      const words = currentLesson.vocab || [];
+      if (selectedQuotaMode === "all") return [words];
+      const quota = getAdaptiveDailyQuota();
+      const batches = [];
+      for (let i = 0; i < words.length; i += quota) {
+        batches.push(words.slice(i, i + quota));
+      }
+      // Nếu chặng cuối chỉ còn <= 2 từ, gộp vào chặng trước (tối đa 7 từ)
+      if (batches.length > 1 && batches[batches.length - 1].length <= 2 && batches[batches.length - 2].length + batches[batches.length - 1].length <= 7) {
+        const last = batches.pop();
+        batches[batches.length - 1] = batches[batches.length - 1].concat(last);
+      }
+      return batches.length ? batches : [words];
+    }
+
+    function getActiveVocabList() {
+      const batches = getVocabBatches();
+      if (selectedBatchIdx >= batches.length) selectedBatchIdx = 0;
+      return batches[selectedBatchIdx] || [];
+    }
+
+    function initBatchControls() {
+      const modeSel = document.getElementById("dailyQuotaMode");
+      const batchSel = document.getElementById("dailyBatchSelect");
+      if (!modeSel || !batchSel) return;
+      modeSel.value = selectedQuotaMode;
+
+      const batches = getVocabBatches();
+      if (selectedBatchIdx >= batches.length) selectedBatchIdx = 0;
+      batchSel.innerHTML = "";
+      if (selectedQuotaMode === "all") {
+        batchSel.style.display = "none";
+      } else {
+        batchSel.style.display = "inline-block";
+        batches.forEach((b, idx) => {
+          const opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = `Ngày ${idx + 1} (${b.length} từ)`;
+          batchSel.appendChild(opt);
+        });
+        batchSel.value = String(selectedBatchIdx);
+      }
+
+      const activeList = getActiveVocabList();
+      const quota = getAdaptiveDailyQuota();
+      const headline = document.getElementById("quotaHeadline");
+      const subtext = document.getElementById("quotaSubtext");
+      if (headline && subtext) {
+        if (selectedQuotaMode === "all") {
+          headline.textContent = `📚 Đang xem toàn bộ bài (${activeList.length} từ)`;
+          subtext.textContent = "Khuyên dùng chế độ Tự động 5–7 từ/ngày để ghi nhớ sâu và tránh quên nhanh.";
+        } else {
+          headline.textContent = `🎯 Hôm nay (Ngày ${selectedBatchIdx + 1}/${batches.length}): ${activeList.length} từ trọng tâm`;
+          subtext.textContent = `Mục tiêu hiện tại: ${quota} từ/ngày • Hệ thống tự động điều chỉnh 5–7 từ theo tỷ lệ thuộc bài của bạn.`;
+        }
+      }
+    }
+
+    function renderRadicalChipsHtml(hanzi) {
+      const chars = [...normalizeZh(hanzi)];
+      if (!chars.length) return "";
+      const rows = chars
+        .map(ch => {
+          const info = CHAR_RADICALS_DB[ch];
+          if (info) {
+            return `<div style="display:flex; flex-direction:column; gap:2px; padding:5px 7px; background:#fff; border:1px solid #c7d2fe; border-radius:8px; cursor:pointer;" data-lookup="${ch}">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:0.78rem;">
+                <span><strong class="zh-text" style="font-size:0.95rem; color:#0f172a;">${ch}</strong> <span style="color:#64748b;">(${info.py})</span> • Bộ <strong class="zh-text" style="color:#4f46e5;">${info.rad}</strong> (${info.radName})</span>
+                <span style="font-size:0.7rem; color:#4338ca; background:#eef2ff; padding:1px 6px; border-radius:999px; font-weight:700;">${info.strokes ? `${info.strokes} nét` : "Chi tiết"}</span>
+              </div>
+              ${info.parts ? `<div style="font-size:0.74rem; color:#334155;">↳ <em>${info.struct || "Chiết tự"}:</em> ${info.parts}</div>` : ""}
+            </div>`;
+          }
+          return `<button type="button" class="radical-chip" data-lookup="${ch}"><span class="r-char zh-text">${ch}</span><span>Tra chữ</span></button>`;
+        })
+        .join("");
+      return `
+        <div class="radical-section">
+          <div class="radical-title"><span>🧱 Bộ thủ & Chiết tự (Giáo trình Hán ngữ)</span><span style="font-weight:500; color:#64748b;">Chạm xem chi tiết</span></div>
+          <div style="display:flex; flex-direction:column; gap:5px;">${rows}</div>
+        </div>
+      `;
+    }
+
+    function getLookupDictionaryMap() {
+      const map = new Map();
+      (currentLesson.vocab || []).forEach(v => {
+        if (v.hanzi) map.set(v.hanzi, { py: v.pinyin, pos: v.pos, meaning: v.meaning, usage: v.usage });
+      });
+      Object.entries(MINI_DICT_DB).forEach(([k, v]) => {
+        if (!map.has(k)) map.set(k, v);
+      });
+      return map;
+    }
+
+    function wrapClickableChinese(text, highlightLesson = false) {
+      if (!text) return "";
+      const dictMap = getLookupDictionaryMap();
+      const lessonVocabSet = new Set((currentLesson.vocab || []).map(v => v.hanzi));
+      const allDictKeys = Array.from(dictMap.keys()).sort((a, b) => b.length - a.length);
+
+      let out = "";
+      let i = 0;
+      while (i < text.length) {
+        const ch = text[i];
+        // Chỉ tokenize ký tự chữ Hán (CJK Unified Ideographs)
+        if (/[\u4e00-\u9fff]/.test(ch)) {
+          let matchedWord = null;
+          for (const key of allDictKeys) {
+            if (text.startsWith(key, i)) {
+              matchedWord = key;
+              break;
+            }
+          }
+          const token = matchedWord || ch;
+          const isLessonWord = highlightLesson && lessonVocabSet.has(token);
+          const info = dictMap.get(token);
+          const titleAttr = info ? `${token} (${info.py}): ${info.meaning}` : `Chạm để tra "${token}"`;
+          out += `<span class="zh-word-tap ${isLessonWord ? "vocab-highlight" : ""}" data-lookup="${token}" title="${titleAttr}">${token}</span>`;
+          i += token.length;
+        } else {
+          out += ch;
+          i++;
+        }
+      }
+      return out;
+    }
+
+    function openQuickLookup(queryWord) {
+      if (!queryWord) return;
+      const clean = normalizeZh(queryWord) || queryWord.trim();
+      const dictMap = getLookupDictionaryMap();
+      let entry = dictMap.get(clean);
+      const charInfo = CHAR_RADICALS_DB[clean];
+
+      document.getElementById("lookupHanzi").textContent = clean;
+      if (entry) {
+        document.getElementById("lookupPinyin").textContent = entry.py || "";
+        const posEl = document.getElementById("lookupPos");
+        posEl.textContent = entry.pos || "Từ vựng";
+        posEl.className = `pos-badge ${getPosBadgeClass(entry.pos)}`;
+        document.getElementById("lookupMeaning").textContent = `🇻🇳 ${entry.meaning}`;
+        document.getElementById("lookupUsage").innerHTML = entry.usage ? `<strong>📌 Cách dùng:</strong> ${entry.usage}` : "";
+      } else if (charInfo) {
+        document.getElementById("lookupPinyin").textContent = charInfo.py || "";
+        const posEl = document.getElementById("lookupPos");
+        posEl.textContent = "Chữ Hán";
+        posEl.className = "pos-badge";
+        document.getElementById("lookupMeaning").textContent = `🇻🇳 ${charInfo.meaning}`;
+        document.getElementById("lookupUsage").innerHTML = "";
+      } else {
+        document.getElementById("lookupPinyin").textContent = "";
+        document.getElementById("lookupPos").textContent = "Tra ngoài";
+        document.getElementById("lookupPos").className = "pos-badge";
+        document.getElementById("lookupMeaning").textContent = `Chữ "${clean}" chưa có trong từ điển offline của bài này — bấm "Tra thêm Hanzii" hoặc nghe phát âm bên dưới.`;
+        document.getElementById("lookupUsage").innerHTML = "";
+      }
+
+      document.getElementById("btnLookupExternal").href = `https://hanzii.net/search/word/${encodeURIComponent(clean)}`;
+
+      // Render phân tích bộ thủ từng chữ
+      const radListEl = document.getElementById("lookupRadicalsList");
+      const chars = [...clean];
+      radListEl.innerHTML = chars
+        .map(ch => {
+          const r = CHAR_RADICALS_DB[ch];
+          if (r) {
+            return `<div class="lookup-radical-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                <div><strong class="zh-text" style="font-size:1.18rem;">${ch}</strong> (${r.py}) — Bộ thủ: <strong class="zh-text" style="color:#4f46e5;">${r.rad}</strong> (${r.radName})</div>
+                ${r.strokes ? `<span class="pos-badge">${r.strokes} nét • ${r.struct || ""}</span>` : ""}
+              </div>
+              ${r.parts ? `<div style="color:#1e293b; margin-top:4px;">🧩 <strong>Chiết tự:</strong> ${r.parts}</div>` : ""}
+              <div style="color:#334155; margin-top:2px;">• <strong>Nghĩa chữ:</strong> ${r.meaning}</div>
+              <div style="color:#475569; font-size:0.8rem; margin-top:2px;">💡 <em>${r.explain}</em></div>
+            </div>`;
+          }
+          return `<div class="lookup-radical-item">
+            <div><strong class="zh-text" style="font-size:1.1rem;">${ch}</strong> — Chưa có dữ liệu bộ thủ chi tiết offline. <a href="https://hanzii.net/search/kanji/${encodeURIComponent(ch)}" target="_blank" rel="noopener">Xem bộ thủ trên Hanzii ↗</a></div>
+          </div>`;
+        })
+        .join("");
+
+      const pronunBox = document.getElementById("lookupPronunResult");
+      pronunBox.className = "pronun-result";
+      pronunBox.innerHTML = "";
+
+      document.getElementById("btnLookupSpeak").onclick = e => speakChinese(clean, null, e.currentTarget);
+      document.getElementById("btnLookupMic").onclick = e => {
+        startPronunciationCheck({
+          targetText: clean,
+          storageKey: `lookup::${clean}`,
+          btnEl: e.currentTarget,
+          onScored: res => {
+            const meta = getPronunRatingMeta(res.score);
+            pronunBox.className = `pronun-result visible ${meta.cls}`;
+            pronunBox.innerHTML = renderPronunFeedbackHtml(res);
+          }
+        });
+      };
+
+      document.getElementById("lookupModal").classList.add("open");
+    }
+
     function renderVocabSection() {
+      initBatchControls();
       const grid = document.getElementById("vocabCardsContainer");
       const tbody = document.getElementById("vocabTableBody");
       grid.innerHTML = "";
       tbody.innerHTML = "";
 
+      const activeVocab = getActiveVocabList();
       const quizletLines = [];
 
-      currentLesson.vocab.forEach((v, idx) => {
+      activeVocab.forEach((v, idx) => {
         quizletLines.push(`${v.hanzi}\t(${v.pinyin}) ${v.meaning}`);
         const cardSrs = getSrsCard(v.hanzi);
         const illus = SVG_ILLUSTRATIONS[v.illustration] || {
-          bg: "#eef2ff",
-          svg: `<span style="font-size:2rem;">${v.visual || "📘"}</span>`
+          bg: "linear-gradient(135deg, #eef2ff, #e0e7ff)",
+          svg: `<span style="font-size:2.4rem;">${v.visual || "📘"}</span>`
         };
         const isMastered = cardSrs.reps >= 1 && cardSrs.nextReviewAt > Date.now();
         const isDue = cardSrs.nextReviewAt === 0 || cardSrs.nextReviewAt <= Date.now();
@@ -3351,7 +4136,7 @@
             </div>
             <div class="vocab-main-info">
               <div class="vocab-hanzi-row">
-                <span class="vocab-hanzi-lg zh-text">${v.hanzi}</span>
+                <span class="vocab-hanzi-lg zh-text zh-word-tap" data-lookup="${v.hanzi}" title="Chạm xem chi tiết từ ${v.hanzi}">${v.hanzi}</span>
                 <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
                   <button class="btn btn-audio btn-sm" data-vocab-speak="${v.hanzi}" aria-label="Nghe từ ${v.hanzi}">🔊 Nghe</button>
                   <button class="btn btn-mic btn-sm" data-vocab-mic="${v.hanzi}" data-pronun-key="${wordKey}" data-pronun-idx="${idx}" aria-label="Kiểm tra đọc từ ${v.hanzi}">🎤 Đọc</button>
@@ -3361,7 +4146,7 @@
               <div class="vocab-meta-row">
                 <span class="pos-badge ${getPosBadgeClass(v.pos)}">${v.pos || "Từ vựng"}</span>
                 <span class="srs-badge ${isDue ? "due" : "good"}">${cardSrs.statusLabel}</span>
-                ${wordPronun ? `<span class="srs-badge good">🎤 ${wordPronun.score}đ</span>` : ""}
+                <span id="vocab-score-badge-${idx}">${wordPronun ? `<span class="srs-badge good">🎤 ${wordPronun.score}đ</span>` : ""}</span>
               </div>
             </div>
           </div>
@@ -3372,6 +4157,8 @@
 
           <div class="vocab-meaning-box">🇻🇳 ${v.meaning}</div>
 
+          ${renderRadicalChipsHtml(v.hanzi)}
+
           <div class="vocab-usage-box">
             <strong>📌 Cách dùng:</strong> ${v.usage || "Dùng trực tiếp trong câu giao tiếp HSK 2."}
           </div>
@@ -3380,7 +4167,7 @@
             v.exampleZh
               ? `<div class="vocab-example-box">
                   <div class="vocab-example-text">
-                    <div class="ex-zh zh-text">${v.exampleZh}</div>
+                    <div class="ex-zh zh-text">${wrapClickableChinese(v.exampleZh, true)}</div>
                     <div class="ex-py pinyin-text">${v.examplePy || ""}</div>
                     <div class="ex-vi">➔ ${v.exampleVi || ""}</div>
                   </div>
@@ -3406,7 +4193,7 @@
         tr.innerHTML = `
           <td>${idx + 1}</td>
           <td style="font-size:1.35rem;">${v.visual || "📘"}</td>
-          <td class="zh-text" style="font-size:1.18rem; font-weight:800;">${v.hanzi}</td>
+          <td class="zh-text zh-word-tap" data-lookup="${v.hanzi}" style="font-size:1.18rem; font-weight:800;">${v.hanzi}</td>
           <td class="pinyin-text" style="color:var(--pinyin-color); font-weight:600;">${v.pinyin}</td>
           <td><span class="pos-badge ${getPosBadgeClass(v.pos)}">${v.pos || ""}</span></td>
           <td><strong>${v.meaning}</strong><br/><span style="font-size:0.78rem; color:var(--text-muted);">${v.usage || ""}</span></td>
@@ -3429,7 +4216,7 @@
           <div class="g-meaning">${g.meaning}</div>
           <div class="g-example-row">
             <div>
-              <div class="zh-text" style="font-weight:700; font-size:0.95rem;">${exZh}</div>
+              <div class="zh-text" style="font-weight:700; font-size:0.95rem;">${wrapClickableChinese(exZh, true)}</div>
               ${g.examplePy ? `<div class="pinyin-text" style="font-size:0.8rem; color:var(--pinyin-color);">${g.examplePy}</div>` : ""}
               ${g.exampleVi ? `<div style="font-size:0.8rem; color:var(--text-muted);">${g.exampleVi}</div>` : ""}
             </div>
@@ -3455,15 +4242,11 @@
           targetText,
           storageKey,
           btnEl: micBtn,
+          feedbackBoxEl: document.getElementById(`vocab-pronun-${cardIdx}`),
           onScored: res => {
-            const box = document.getElementById(`vocab-pronun-${cardIdx}`);
-            if (box) {
-              const meta = getPronunRatingMeta(res.score);
-              box.className = `pronun-result visible ${meta.cls}`;
-              box.innerHTML = renderPronunFeedbackHtml(res);
-            }
             showToast(`🎤 Điểm đọc "${targetText}": ${res.score}/100đ!`);
-            renderVocabSection();
+            const badgeHolder = document.getElementById(`vocab-score-badge-${cardIdx}`);
+            if (badgeHolder) badgeHolder.innerHTML = `<span class="srs-badge good">🎤 ${res.score}đ</span>`;
           }
         });
         return;
@@ -3477,6 +4260,24 @@
       }
     });
 
+    document.getElementById("dailyQuotaMode").addEventListener("change", e => {
+      selectedQuotaMode = e.target.value;
+      selectedBatchIdx = 0;
+      localStorage.setItem("hsk2_sc_quota_mode_v1", selectedQuotaMode);
+      localStorage.setItem("hsk2_sc_batch_idx_v1", "0");
+      renderVocabSection();
+      renderSrsFlashcard();
+      updateScoresAndTodayStatus();
+    });
+
+    document.getElementById("dailyBatchSelect").addEventListener("change", e => {
+      selectedBatchIdx = parseInt(e.target.value, 10) || 0;
+      localStorage.setItem("hsk2_sc_batch_idx_v1", String(selectedBatchIdx));
+      renderVocabSection();
+      renderSrsFlashcard();
+      updateScoresAndTodayStatus();
+    });
+
     document.getElementById("btnToggleVocabView").addEventListener("click", e => {
       vocabViewMode = vocabViewMode === "cards" ? "table" : "cards";
       document.getElementById("vocabCardsContainer").style.display = vocabViewMode === "cards" ? "grid" : "none";
@@ -3485,7 +4286,7 @@
     });
 
     document.getElementById("btnSpeakAllVocab").addEventListener("click", e => {
-      const words = currentLesson.vocab.map(v => v.hanzi).join(" ， ");
+      const words = getActiveVocabList().map(v => v.hanzi).join(" ， ");
       speakChinese(words, null, e.currentTarget);
     });
 
@@ -3574,7 +4375,7 @@
                 ? `<div class="feedback-status err">❌ Chưa đúng. Bạn ghép: <strong class="zh-text">${assembledHanzi || "(Trống)"}</strong></div>`
                 : `<div class="feedback-status warn">💡 Đáp án chuẩn:</div>`
             }
-            <div class="feedback-answer-zh zh-text">${q.answer}</div>
+            <div class="feedback-answer-zh zh-text">${wrapClickableChinese(q.answer, true)}</div>
             <div class="feedback-answer-py pinyin-text">${q.pinyin}</div>
             <div class="feedback-note">📌 <strong>Ngữ pháp:</strong> ${q.note}</div>
           </div>
@@ -3707,7 +4508,7 @@
                 ? `<div class="feedback-status err">❌ Chưa khớp. Xem đáp án mẫu bên dưới:</div>`
                 : `<div class="feedback-status warn">📖 Đáp án tham khảo:</div>`
             }
-            <div class="feedback-answer-zh zh-text">${q.answer}</div>
+            <div class="feedback-answer-zh zh-text">${wrapClickableChinese(q.answer, true)}</div>
             <div class="feedback-answer-py pinyin-text">${q.pinyin}</div>
             <div class="feedback-note">📌 <strong>Lưu ý:</strong> ${q.note}</div>
           </div>
@@ -3812,17 +4613,7 @@
      * BƯỚC 4: DẠNG 3 (HỘI THOẠI 6-8 CÂU, MẶC ĐỊNH ẨN PINYIN)
      ********************************************************************/
     function highlightLessonVocab(hanziText) {
-      let result = hanziText;
-      const sortedVocab = [...currentLesson.vocab].sort((a, b) => b.hanzi.length - a.hanzi.length);
-      sortedVocab.forEach(v => {
-        if (!v.hanzi) return;
-        const escaped = v.hanzi.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        result = result.replace(
-          new RegExp(escaped, "g"),
-          `<span class="vocab-highlight" title="${v.hanzi} (${v.pinyin}): ${v.meaning}">${v.hanzi}</span>`
-        );
-      });
-      return result;
+      return wrapClickableChinese(hanziText, true);
     }
 
     function renderPart3() {
@@ -3909,9 +4700,9 @@
           targetText: line.hanzi,
           storageKey: dlgKey,
           btnEl: btn,
+          feedbackBoxEl: document.getElementById(`dlg-pronun-${idx}`),
           onScored: res => {
             showToast(`🎤 Câu #${idx + 1}: ${res.score}/100đ!`);
-            renderPart3();
           }
         });
       }
@@ -4154,8 +4945,9 @@
             <div style="color:var(--pinyin-color); font-weight:700; font-size:0.9rem;">${v.pinyin} • <span class="pos-badge ${getPosBadgeClass(v.pos)}">${v.pos}</span></div>
           </div>
         </div>
-        <div style="font-weight:700; font-size:0.96rem; margin-bottom:4px;">🇻🇳 ${v.meaning}</div>
-        <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">${v.usage || ""}</div>
+        <div style="font-weight:700; font-size:0.96rem; margin-bottom:6px;">🇻🇳 ${v.meaning}</div>
+        ${renderRadicalChipsHtml(v.hanzi)}
+        <div style="font-size:0.8rem; color:var(--text-muted); margin:8px 0 10px;">${v.usage || ""}</div>
         <div class="vocab-srs-actions">
           <button class="srs-rate-btn again" data-rem-q="1">😵 Quên<br/>(20p)</button>
           <button class="srs-rate-btn hard" data-rem-q="2">🤔 Nhớ ít<br/>(1 ngày)</button>
@@ -4178,16 +4970,70 @@
         speakChinese(v.hanzi);
       }
 
-      if ("Notification" in window && Notification.permission === "granted") {
-        try {
-          new Notification(`🔔 Ôn từ HSK 2: ${v.hanzi} (${v.pinyin})`, {
-            body: `${v.pos}: ${v.meaning}\n${v.exampleZh || ""}`,
-            tag: "hsk2-srs-reminder"
-          });
-        } catch (err) {}
+      // Trên máy tính Windows đã có thẻ thông báo nổi 90 giây (HSK2_Vocab_Reminder_20m),
+      // nên chỉ bắn thông báo trình duyệt trên thiết bị di động (iPhone/Android) để tránh trùng 2 thông báo.
+      const isMobileDevice = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (isMobileDevice && "Notification" in window && Notification.permission === "granted") {
+        showSystemNotification(
+          `🔔 Ôn từ HSK 2: ${v.hanzi} (${v.pinyin})`,
+          `[${v.pos}] ${v.meaning}\n${v.exampleZh || ""}`,
+          { url: "./index.html" }
+        );
       }
 
       resetReminderTimer();
+    }
+
+    async function showSystemNotification(title, body, data = { url: "./index.html" }) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.ready;
+          if (reg && reg.showNotification) {
+            await reg.showNotification(title, {
+              body,
+              icon: "./icon.svg",
+              badge: "./icon.svg",
+              tag: "hsk2-srs-reminder",
+              renotify: true,
+              data
+            });
+            return;
+          }
+        }
+      } catch (e) {}
+      try {
+        new Notification(title, { body, tag: "hsk2-srs-reminder" });
+      } catch (err) {}
+    }
+
+    async function shareOrDownloadIcs(icsContent, filename, toastSuccessMsg) {
+      try {
+        const file = new File([icsContent], filename, { type: "text/calendar;charset=utf-8" });
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            title: "Lịch nhắc học HSK 2",
+            text: "Chọn Lịch (Calendar) để thêm thông báo nổi trên màn hình khóa."
+          });
+          showToast(toastSuccessMsg);
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast(toastSuccessMsg);
     }
 
     function resetReminderTimer() {
@@ -4250,15 +5096,18 @@
 
     document.getElementById("btnRequestNotifPerm").addEventListener("click", async () => {
       if (!("Notification" in window)) {
-        showToast("Trình duyệt này hỗ trợ Pop-up trong trang + Lịch iPhone (.ics).");
+        showToast("Trên iPhone, hãy cài web ra Màn hình chính (Add to Home Screen) rồi mở App đó để cấp quyền thông báo!");
         return;
       }
       const perm = await Notification.requestPermission();
       if (perm === "granted") {
-        showToast("✅ Đã bật Thông báo trình duyệt!");
-        new Notification("🎉 HSK 2 Super Chinese Lab", { body: "Thông báo nhắc từ vựng SRS đã sẵn sàng!" });
+        showToast("✅ Đã bật Thông báo! Đang gửi thông báo thử...");
+        await showSystemNotification(
+          "🎉 HSK 2 Super Chinese Lab",
+          "Thông báo nổi SRS đã sẵn sàng trên thiết bị của bạn!"
+        );
       } else {
-        showToast("Bạn có thể dùng nhắc nhở ngay trong trang hoặc nút Thêm vào Lịch iPhone (.ics).");
+        showToast("Hãy vào Cài đặt > Thông báo > HSK 2 Lab để bật, hoặc dùng Gói Lịch iPhone (.ics) bên dưới.");
       }
     });
 
@@ -4291,16 +5140,7 @@
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "HSK2_Nhac_Hoc_Hang_Ngay.ics";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("📅 Đã tải lịch .ics! Mở file để thêm vào Lịch iPhone nhắc mỗi ngày.");
+      shareOrDownloadIcs(icsContent, "HSK2_Nhac_Hoc_Hang_Ngay.ics", "📅 Đã mở lịch .ics! Chọn Lịch (Calendar) để nhắc mỗi ngày.");
     });
 
     // Tạo gói lịch .ics nhắc từng từ vựng theo chu kỳ (hiện chữ Hán + Pinyin + Nghĩa trên màn hình khóa iPhone)
@@ -4310,7 +5150,7 @@
       baseTime.setMinutes(Math.ceil(baseTime.getMinutes() / 20) * 20, 0, 0);
 
       const events = [];
-      const words = currentLesson.vocab || [];
+      const words = getActiveVocabList();
       words.forEach((w, idx) => {
         // Nhắc rải mỗi 20 phút trong ngày hôm nay (hoặc hôm sau nếu muộn)
         const evDate = new Date(baseTime.getTime() + idx * 20 * 60 * 1000);
@@ -4353,16 +5193,7 @@
         "END:VCALENDAR"
       ].join("\r\n");
 
-      const blob = new Blob([icsPack], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "HSK2_Nhac_Tung_Tu_Vung_20p.ics";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast(`📲 Đã tạo lịch nhắc ${words.length} từ vựng (mỗi 20 phút/từ) cho iPhone!`);
+      shareOrDownloadIcs(icsPack, "HSK2_Nhac_Tung_Tu_Vung_20p.ics", `📲 Đã tạo lịch nhắc ${words.length} từ vựng (mỗi 20 phút/từ) cho iPhone!`);
     });
 
     document.getElementById("btnCopyVocabJsonUrl").addEventListener("click", async () => {
@@ -4392,9 +5223,62 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
+    // Global tap-to-lookup listener & Storage Cleanup
     document.addEventListener("click", e => {
+      const lookupTarget = e.target.closest("[data-lookup]");
+      if (lookupTarget) {
+        // Không mở tra từ nếu đang ở chế độ làm mờ nghe phản xạ chưa hé lộ
+        const blurParent = lookupTarget.closest(".dialogue-container.dialogue-blur-hanzi");
+        const dlgItem = lookupTarget.closest(".dialogue-item");
+        if (blurParent && dlgItem && !dlgItem.classList.contains("reveal-hanzi")) {
+          dlgItem.classList.add("reveal-hanzi");
+          return;
+        }
+        e.stopPropagation();
+        openQuickLookup(lookupTarget.dataset.lookup);
+        return;
+      }
       const gotoBtn = e.target.closest("[data-goto-tab]");
       if (gotoBtn) switchTab(gotoBtn.dataset.gotoTab);
+    });
+
+    document.getElementById("btnCloseLookupModal").addEventListener("click", () => {
+      document.getElementById("lookupModal").classList.remove("open");
+    });
+    document.getElementById("lookupModal").addEventListener("click", e => {
+      if (e.target.id === "lookupModal") e.target.classList.remove("open");
+    });
+
+    function updateStorageUsageDisplay() {
+      const el = document.getElementById("storageUsageText");
+      if (!el) return;
+      let totalBytes = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith("hsk2_")) {
+            totalBytes += (k.length + (localStorage.getItem(k) || "").length) * 2;
+          }
+        }
+      } catch (e) {}
+      const kb = Math.max(1, Math.round(totalBytes / 1024));
+      el.textContent = `💾 Bộ nhớ app đang dùng: ~${kb} KB (Tuyệt đối không lưu file ghi âm)`;
+    }
+
+    document.getElementById("btnClearTempStorage").addEventListener("click", async () => {
+      pronunScores = {};
+      localStorage.removeItem(STORAGE_KEY_PRONUN);
+      if ("caches" in window) {
+        try {
+          const keys = await caches.keys();
+          await Promise.all(keys.filter(k => k !== "hsk2-lab-v4").map(k => caches.delete(k)));
+        } catch (e) {}
+      }
+      renderVocabSection();
+      renderPart3();
+      updateScoresAndTodayStatus();
+      updateStorageUsageDisplay();
+      showToast("🧹 Đã dọn sạch điểm tạm & bộ nhớ đệm cũ!");
     });
 
     function toggleGlobalPinyin() {
@@ -4452,26 +5336,254 @@
       updateScoresAndTodayStatus();
     }
 
-    // Modal Import JSON
+    // Modal Nhập bài học mới (3 chế độ: Ảnh/Video AI, Dán chữ nhanh, JSON)
     const importModal = document.getElementById("importModal");
-    document.getElementById("btnOpenImportModal").addEventListener("click", () => importModal.classList.add("open"));
+    const GEMINI_KEY_STORAGE = "hsk2_sc_gemini_api_key_v1";
+
+    function addImportedLesson(parsed) {
+      if (!parsed.title || !Array.isArray(parsed.vocab) || parsed.vocab.length === 0) {
+        throw new Error("Dữ liệu thiếu tên bài học hoặc danh sách từ vựng.");
+      }
+      parsed.id = parsed.id || "lesson-" + Date.now();
+      parsed.date = parsed.date || getTodayDateStr();
+      parsed.grammarNotes = parsed.grammarNotes || [];
+      parsed.part1_scramble = parsed.part1_scramble || [];
+      parsed.part2_translate = parsed.part2_translate || [];
+      parsed.part3_dialogue = parsed.part3_dialogue || {
+        scenario: "Hội thoại thực hành từ vựng vừa nạp.",
+        lines: parsed.vocab.slice(0, 6).map((v, idx) => ({
+          speaker: idx % 2 === 0 ? "A" : "B",
+          name: idx % 2 === 0 ? "小王 (Tiểu Vương)" : "李娜 (Lý Na)",
+          hanzi: v.exampleZh || v.hanzi,
+          pinyin: v.examplePy || v.pinyin || "",
+          vi: v.exampleVi || v.meaning || ""
+        })),
+        comprehension: []
+      };
+
+      allLessons.unshift(parsed);
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LESSONS) || "[]");
+      saved.unshift(parsed);
+      localStorage.setItem(STORAGE_KEY_LESSONS, JSON.stringify(saved));
+      selectedBatchIdx = 0;
+      initLessonSelect();
+      loadLesson(parsed);
+      importModal.classList.remove("open");
+      updateStorageUsageDisplay();
+      showToast(`🎉 Đã nạp "${parsed.title}" (${parsed.vocab.length} từ)!`);
+    }
+
+    document.getElementById("btnOpenImportModal").addEventListener("click", () => {
+      const savedKey = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+      document.getElementById("geminiApiKeyInput").value = savedKey;
+      importModal.classList.add("open");
+    });
     document.getElementById("btnCloseImportModal").addEventListener("click", () => importModal.classList.remove("open"));
+
+    document.querySelectorAll(".import-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".import-tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".import-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.impTab).classList.add("active");
+      });
+    });
+
+    document.getElementById("importMediaInput").addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      const prev = document.getElementById("importMediaPreview");
+      if (files.length === 0) {
+        prev.textContent = "Chưa chọn file nào.";
+        return;
+      }
+      prev.textContent = `Đã chọn ${files.length} file: ${files.map(f => `${f.name} (${Math.round(f.size / 1024)} KB)`).join(", ")}`;
+    });
+
+    function fileToBase64Part(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = reader.result;
+          const base64 = res.split(",")[1];
+          resolve({ inline_data: { mime_type: file.type || "image/jpeg", data: base64 } });
+        };
+        reader.onerror = () => reject(new Error("Không đọc được file " + file.name));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("btnAiParseMedia").addEventListener("click", async () => {
+      const files = Array.from(document.getElementById("importMediaInput").files || []);
+      const apiKey = document.getElementById("geminiApiKeyInput").value.trim();
+      const statusEl = document.getElementById("importMediaStatus");
+
+      if (files.length === 0) return showToast("Vui lòng chọn ít nhất 1 ảnh hoặc video bài học Super Chinese!");
+      if (!apiKey) {
+        statusEl.textContent = "⚠️ Bạn chưa nhập Gemini API Key. Hãy lấy key miễn phí tại aistudio.google.com hoặc dùng tab 📋 Dán chữ nhanh / gửi ảnh vào chat Antigravity.";
+        return;
+      }
+
+      const totalBytes = files.reduce((s, f) => s + f.size, 0);
+      if (totalBytes > 18 * 1024 * 1024) {
+        statusEl.textContent = "⚠️ Tổng dung lượng ảnh/video quá 18 MB. Hãy cắt video ngắn (< 15 giây) hoặc chụp 2–4 ảnh màn hình nhé!";
+        return;
+      }
+
+      localStorage.setItem(GEMINI_KEY_STORAGE, apiKey);
+      const btn = document.getElementById("btnAiParseMedia");
+      btn.disabled = true;
+      statusEl.textContent = "⏳ Đang gửi ảnh/video lên Gemini AI để trích xuất từ vựng, bộ thủ & tạo bài tập...";
+
+      try {
+        const mediaParts = await Promise.all(files.map(fileToBase64Part));
+        const promptText = `Bạn là trợ lý tiếng Trung HSK 2 (Super Chinese). Hãy trích xuất TOÀN BỘ từ vựng và ngữ pháp từ ảnh/video bài học đính kèm và trả về DUY NHẤT 1 đối tượng JSON hợp lệ (không bọc markdown backticks) theo đúng schema:
+{
+  "title": "Tên chủ đề bài học (HSK 2)",
+  "grammarNotes": [{"pattern": "...", "meaning": "...", "exampleZh": "...", "examplePy": "...", "exampleVi": "..."}],
+  "vocab": [{"hanzi": "...", "pinyin": "...", "pos": "Động từ/Danh từ/...", "meaning": "nghĩa tiếng Việt", "usage": "cách dùng ngắn gọn", "exampleZh": "...", "examplePy": "...", "exampleVi": "...", "visual": "📘", "illustration": "checklist"}],
+  "part1_scramble": [{"id": 1, "vi": "...", "words": [{"hanzi": "...", "pinyin": "..."}], "answer": "...", "accepted": ["..."], "pinyin": "...", "note": "..."}],
+  "part2_translate": [{"id": 1, "context": "Đời sống", "contextType": "life", "vi": "...", "hint": "...", "keywords": ["..."], "answer": "...", "accepted": ["..."], "pinyin": "...", "note": "..."}],
+  "part3_dialogue": {"scenario": "...", "lines": [{"speaker": "A", "name": "小王", "hanzi": "...", "pinyin": "...", "vi": "..."}], "comprehension": [{"q": "...", "options": ["A", "B", "C"], "correct": 0, "explain": "..."}]}
+}
+Hãy tạo ít nhất 8-15 câu cho part1_scramble, 8-15 câu cho part2_translate và 6-8 lượt cho part3_dialogue bám sát từ vựng trích xuất.`;
+
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [...mediaParts, { text: promptText }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error((data.error && data.error.message) || `HTTP ${resp.status}`);
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+        const parsed = JSON.parse(cleaned);
+        addImportedLesson(parsed);
+        statusEl.textContent = "";
+      } catch (err) {
+        statusEl.textContent = "❌ Lỗi xử lý AI: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Tab 2: Tạo bài học nhanh từ danh sách chữ / Live Text / Quizlet
+    document.getElementById("btnQuickCreateLesson").addEventListener("click", () => {
+      const title = document.getElementById("quickLessonTitle").value.trim() || `Bài học ngày ${getTodayDateStr()}`;
+      const raw = document.getElementById("quickVocabTextarea").value.trim();
+      if (!raw) return showToast("Hãy dán ít nhất 1 từ vựng vào ô!");
+
+      const dictMap = getLookupDictionaryMap();
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const vocab = [];
+
+      lines.forEach(line => {
+        let hanzi = "", pinyin = "", meaning = "", pos = "Từ vựng";
+        if (line.includes("\t")) {
+          const [c1, c2] = line.split("\t");
+          hanzi = (c1 || "").trim();
+          const m = (c2 || "").match(/^\(([^)]+)\)\s*(.*)$/);
+          if (m) { pinyin = m[1].trim(); meaning = m[2].trim(); }
+          else meaning = (c2 || "").trim();
+        } else if (line.includes("|")) {
+          const parts = line.split("|").map(s => s.trim());
+          hanzi = parts[0] || "";
+          if (parts.length === 2) meaning = parts[1];
+          else if (parts.length === 3) { pinyin = parts[1]; meaning = parts[2]; }
+          else if (parts.length >= 4) { pinyin = parts[1]; pos = parts[2]; meaning = parts[3]; }
+        } else {
+          // Hỗ trợ trích các cụm chữ Hán từ văn bản Live Text iPhone
+          const zhMatches = line.match(/[\u4e00-\u9fff]+/g);
+          hanzi = zhMatches ? zhMatches[0] : line;
+          const rest = line.replace(hanzi, "").trim();
+          if (rest) meaning = rest;
+        }
+
+        hanzi = normalizeZh(hanzi);
+        if (!hanzi) return;
+        const found = dictMap.get(hanzi);
+        const charInfo = CHAR_RADICALS_DB[hanzi];
+        if (!pinyin) pinyin = (found && found.py) || (charInfo && charInfo.py) || "";
+        if (!meaning) meaning = (found && found.meaning) || (charInfo && charInfo.meaning) || "Chạm để tra thêm Hanzii";
+        if (pos === "Từ vựng" && found && found.pos) pos = found.pos;
+
+        vocab.push({
+          hanzi,
+          pinyin,
+          pos,
+          meaning,
+          usage: (found && found.usage) || "Chạm vào từng chữ bên trên để xem phân tích bộ thủ Giáo trình Hán ngữ.",
+          exampleZh: "",
+          examplePy: "",
+          exampleVi: "",
+          visual: "📘",
+          illustration: "checklist"
+        });
+      });
+
+      if (vocab.length === 0) return showToast("Không tìm thấy chữ Hán hợp lệ trong nội dung đã dán.");
+
+      const lessonObj = {
+        id: "quick-" + Date.now(),
+        title,
+        date: getTodayDateStr(),
+        vocab,
+        grammarNotes: [
+          {
+            pattern: "Ôn tập từ vựng vừa nạp",
+            meaning: "Hãy chạm vào từng chữ Hán để xem Bộ thủ & Chiết tự, luyện phát âm 🎤 và tự tạo câu ví dụ.",
+            exampleZh: vocab.map(v => v.hanzi).slice(0, 4).join("，"),
+            examplePy: vocab.map(v => v.pinyin).slice(0, 4).join(", "),
+            exampleVi: vocab.map(v => v.meaning).slice(0, 4).join(", ")
+          }
+        ],
+        part1_scramble: vocab.map((v, idx) => ({
+          id: idx + 1,
+          vi: `Ghép câu mẫu dùng từ “${v.hanzi} (${v.meaning})”: Tôi chuẩn bị dùng từ này.`,
+          words: [
+            { hanzi: "我", pinyin: "wǒ" },
+            { hanzi: "今天", pinyin: "jīntiān" },
+            { hanzi: "学习", pinyin: "xuéxí" },
+            { hanzi: v.hanzi, pinyin: v.pinyin || "..." }
+          ],
+          answer: `我今天学习${v.hanzi}。`,
+          accepted: [`我今天学习${v.hanzi}`],
+          pinyin: `Wǒ jīntiān xuéxí ${v.pinyin || v.hanzi}.`,
+          note: `Mẫu luyện nhanh từ vựng mới: ${v.hanzi} (${v.meaning}).`
+        })),
+        part2_translate: vocab.map((v, idx) => ({
+          id: idx + 1,
+          context: "Từ vựng mới",
+          contextType: "life",
+          vi: `Hôm nay tôi học từ “${v.meaning}”.`,
+          hint: `Gợi ý: 我今天学习 + ${v.hanzi} (${v.pinyin})`,
+          keywords: ["我", "今天", "学习", v.hanzi],
+          answer: `我今天学习${v.hanzi}。`,
+          accepted: [`我今天学习${v.hanzi}`],
+          pinyin: `Wǒ jīntiān xuéxí ${v.pinyin || v.hanzi}.`,
+          note: `Ôn phản xạ gõ/chèn từ mới ${v.hanzi}.`
+        }))
+      };
+
+      try {
+        addImportedLesson(lessonObj);
+        document.getElementById("quickLessonTitle").value = "";
+        document.getElementById("quickVocabTextarea").value = "";
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    // Tab 3: JSON
     document.getElementById("btnConfirmImport").addEventListener("click", () => {
       const raw = document.getElementById("importJsonTextarea").value.trim();
       if (!raw) return showToast("Vui lòng dán JSON bài học!");
       try {
         const parsed = JSON.parse(raw);
-        if (!parsed.title || !Array.isArray(parsed.vocab)) throw new Error("Thiếu title hoặc vocab.");
-        parsed.id = parsed.id || "lesson-" + Date.now();
-        allLessons.unshift(parsed);
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LESSONS) || "[]");
-        saved.unshift(parsed);
-        localStorage.setItem(STORAGE_KEY_LESSONS, JSON.stringify(saved));
-        initLessonSelect();
-        loadLesson(parsed);
-        importModal.classList.remove("open");
+        addImportedLesson(parsed);
         document.getElementById("importJsonTextarea").value = "";
-        showToast("🎉 Đã nạp bài học mới!");
       } catch (err) {
         alert("Lỗi JSON: " + err.message);
       }
@@ -4491,6 +5603,7 @@
     applySavedSettingsToUI();
     initLessonSelect();
     loadLesson(allLessons[0]);
+    updateStorageUsageDisplay();
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {

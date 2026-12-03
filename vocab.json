@@ -2,13 +2,14 @@
   "lessonId": "hsk2-superchinese-unit-sample",
   "lessonTitle": "Bài Mẫu HSK 2: Chuẩn Bị Công Tác & Giao Tiếp Hàng Ngày",
   "appUrl": "https://nguyenhuonghr0412-alt.github.io/hsk2-study/",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-11-26",
   "vocab": [
     {
       "hanzi": "准备",
       "pinyin": "zhǔnbèi",
       "pos": "Động từ",
       "meaning": "chuẩn bị, dự định",
+      "radicals": "准 (Bộ 冫 Lưỡng chấm thủy + 隹, 10 nét) • 备 (Bộ 夂 Truy + 田, 8 nét)",
       "usage": "准备 + Danh từ / Động từ",
       "exampleZh": "我已经准备好晚饭了。",
       "exampleVi": "Tôi đã chuẩn bị xong bữa tối rồi."
@@ -18,6 +19,7 @@
       "pinyin": "yǐjīng",
       "pos": "Phó từ",
       "meaning": "đã, rồi",
+      "radicals": "已 (Bộ 己 Kỷ, 3 nét) • 经 (Bộ 纟 Mịch + 圣, 8 nét)",
       "usage": "已经 + Động từ / Tính từ + 了",
       "exampleZh": "电影已经开始二十分钟了。",
       "exampleVi": "Phim đã bắt đầu được 20 phút rồi."
@@ -27,6 +29,7 @@
       "pinyin": "fúwùyuán",
       "pos": "Danh từ",
       "meaning": "nhân viên phục vụ",
+      "radicals": "服 (Bộ 月 Nhục, 8 nét) • 务 (Bộ 力 Lực, 5 nét) • 员 (Bộ 口 Khẩu + 贝, 7 nét)",
       "usage": "Gọi nhân viên tại nhà hàng, khách sạn",
       "exampleZh": "服务员，请给我们介绍几个好吃的菜。",
       "exampleVi": "Phục vụ ơi, xin giới thiệu cho chúng tôi mấy món ngon."
@@ -36,6 +39,7 @@
       "pinyin": "piányi",
       "pos": "Tính từ",
       "meaning": "rẻ",
+      "radicals": "便 (Bộ 亻 Nhân đứng + 更, 9 nét) • 宜 (Bộ 宀 Miên + 且, 8 nét)",
       "usage": "很便宜 / A 比 B 便宜",
       "exampleZh": "这件衣服比那件便宜一点儿。",
       "exampleVi": "Bộ quần áo này rẻ hơn bộ kia một chút."
@@ -45,6 +49,7 @@
       "pinyin": "lí",
       "pos": "Giới từ",
       "meaning": "cách (khoảng cách)",
+      "radicals": "离 (Bộ 禸 Nhựu + 亠凶, 10 nét)",
       "usage": "A + 离 + B + 很近 / 很远",
       "exampleZh": "我家离机场不太远。",
       "exampleVi": "Nhà tôi cách sân bay không xa lắm."
@@ -54,6 +59,7 @@
       "pinyin": "jīchǎng",
       "pos": "Danh từ",
       "meaning": "sân bay",
+      "radicals": "机 (Bộ 木 Mộc + 几, 6 nét) • 场 (Bộ 土 Thổ, 6 nét)",
       "usage": "去机场 / 到机场",
       "exampleZh": "他到了机场就告诉我。",
       "exampleVi": "Anh ấy đến sân bay liền báo cho tôi."
@@ -63,6 +69,7 @@
       "pinyin": "gōnggòng qìchē",
       "pos": "Danh từ",
       "meaning": "xe buýt",
+      "radicals": "公(八) • 共(八) • 汽(Bộ 氵 Tam chấm thủy + 气) • 车(Xa)",
       "usage": "坐公共汽车 (đi xe buýt)",
       "exampleZh": "从这儿坐公共汽车到公司要一个小时。",
       "exampleVi": "Từ đây đi xe buýt đến công ty mất 1 tiếng."
@@ -72,6 +79,7 @@
       "pinyin": "xiǎoshí",
       "pos": "Danh từ",
       "meaning": "tiếng, giờ đồng hồ",
+      "radicals": "小 (Bộ 小 Tiểu, 3 nét) • 时 (Bộ 日 Nhật + 寸, 7 nét)",
       "usage": "Số lượng + 个 + 小时",
       "exampleZh": "我昨天看了两个小时中文书。",
       "exampleVi": "Hôm qua tôi đọc sách tiếng Trung 2 tiếng."
@@ -81,6 +89,7 @@
       "pinyin": "zhèngzài",
       "pos": "Phó từ",
       "meaning": "đang",
+      "radicals": "正 (Bộ 止 Chỉ, 5 nét) • 在 (Bộ 土 Thổ, 6 nét)",
       "usage": "正在 + Động từ + 呢",
       "exampleZh": "他正在给客户打电话呢。",
       "exampleVi": "Anh ấy đang gọi điện cho khách hàng đấy."
@@ -90,6 +99,7 @@
       "pinyin": "gàosu",
       "pos": "Động từ",
       "meaning": "nói cho biết, báo cho",
+      "radicals": "告 (Bộ 口 Khẩu + 牛, 7 nét) • 诉 (Bộ 讠 Ngôn + 斥, 7 nét)",
       "usage": "告诉 + Ai + Việc gì",
       "exampleZh": "请别告诉他这件事。",
       "exampleVi": "Xin đừng nói cho anh ấy biết chuyện này."
@@ -99,6 +109,7 @@
       "pinyin": "jièshào",
       "pos": "Động từ",
       "meaning": "giới thiệu",
+      "radicals": "介 (Bộ 人 Nhân, 4 nét) • 绍 (Bộ 纟 Mịch + 召, 8 nét)",
       "usage": "给 + Ai + 介绍 + Cái gì",
       "exampleZh": "我给大家介绍一下，这是我们的新同事。",
       "exampleVi": "Để tôi giới thiệu với mọi người, đây là đồng nghiệp mới."
@@ -108,6 +119,7 @@
       "pinyin": "yìsi",
       "pos": "Danh từ",
       "meaning": "ý nghĩa, ý",
+      "radicals": "意 (音 + Bộ 心 Tâm, 13 nét) • 思 (田 + Bộ 心 Tâm, 9 nét)",
       "usage": "...是什么意思？",
       "exampleZh": "这个汉字是什么意思？",
       "exampleVi": "Chữ Hán này có nghĩa là gì?"
@@ -117,6 +129,7 @@
       "pinyin": "kāishǐ",
       "pos": "Động từ",
       "meaning": "bắt đầu",
+      "radicals": "开 (Bộ 廾 Củng, 4 nét) • 始 (Bộ 女 Nữ + 台, 8 nét)",
       "usage": "几点开始 / 已经开始了",
       "exampleZh": "上午的会议几点开始？",
       "exampleVi": "Cuộc họp buổi sáng mấy giờ bắt đầu?"
@@ -126,6 +139,7 @@
       "pinyin": "háishi",
       "pos": "Liên từ",
       "meaning": "hay là (câu hỏi lựa chọn)",
+      "radicals": "还 (不 + Bộ 辶 Quai xước, 7 nét) • 是 (Bộ 日 Nhật, 9 nét)",
       "usage": "A + 还是 + B？",
       "exampleZh": "我们坐公共汽车还是坐出租车？",
       "exampleVi": "Chúng ta đi xe buýt hay là đi taxi?"
