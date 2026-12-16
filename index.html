@@ -1767,6 +1767,7 @@
           <label for="lessonSelect">📚</label>
           <select id="lessonSelect" aria-label="Chọn bài học"></select>
           <button class="btn btn-outline btn-sm" id="btnOpenImportModal" title="Nạp bài học mới">📥</button>
+          <button class="btn btn-outline btn-sm" id="btnDeleteImportedLesson" title="Xóa bài học đã nạp này" style="display:none; color:#dc2626; border-color:#fecaca;">🗑️</button>
         </div>
 
         <button class="btn btn-pinyin-active btn-sm" id="btnGlobalPinyin" title="Ẩn/Hiện Pinyin toàn trang (Alt+P)">
@@ -2187,7 +2188,7 @@
   <div class="modal-backdrop" id="importModal">
     <div class="modal-card" style="max-height:90vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>📥 Thêm Bài Học Mới <span style="font-size:0.7rem; font-weight:700; color:var(--primary); background:#eef2ff; padding:2px 6px; border-radius:999px; vertical-align:middle;">v9</span></h3>
+        <h3>📥 Thêm Bài Học Mới <span style="font-size:0.7rem; font-weight:700; color:var(--primary); background:#eef2ff; padding:2px 6px; border-radius:999px; vertical-align:middle;">v10</span></h3>
         <button class="btn btn-outline btn-sm" id="btnCloseImportModal">✕</button>
       </div>
 
@@ -2208,11 +2209,12 @@
 
         <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;">
           <label for="geminiApiKeyInput" style="font-size:0.78rem; font-weight:700; display:block; margin-bottom:4px;">🔑 Gemini API Key cá nhân (chỉ lưu trên trình duyệt máy bạn):</label>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <input type="password" id="geminiApiKeyInput" placeholder="Dán key AIza... hoặc AQ.Ab8..." style="flex:1; min-width:0; font-size:0.85rem; padding:7px 10px;" />
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <input type="password" id="geminiApiKeyInput" placeholder="Dán key AIza... hoặc AQ.Ab8..." style="flex:1 1 160px; min-width:0; font-size:0.85rem; padding:7px 10px;" />
             <button type="button" class="btn btn-outline btn-sm" id="btnSaveGeminiKey">💾 Lưu Key</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnTestGeminiKey">🔌 Kiểm tra Key</button>
           </div>
-          <div id="geminiKeySavedHint" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px;">
+          <div id="geminiKeySavedHint" style="font-size:0.74rem; color:var(--text-muted); margin-top:4px; line-height:1.45;">
             💡 Lấy key miễn phí tại aistudio.google.com, hoặc gửi thẳng ảnh/video vào chat Antigravity!
           </div>
         </div>
@@ -3114,16 +3116,36 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeLocalStorageSet(key, val) {
+      try {
+        localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        console.warn("Lỗi lưu localStorage:", e);
+        showToast("⚠️ Bộ nhớ trình duyệt sắp đầy! Hãy bấm '🧹 Dọn bộ nhớ tạm' hoặc xóa bớt bài cũ.");
+        return false;
+      }
+    }
+
     function saveProgress() {
-      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(dailyProgress));
+      safeLocalStorageSet(STORAGE_KEY_PROGRESS, JSON.stringify(dailyProgress));
     }
 
     function saveSrs() {
-      localStorage.setItem(STORAGE_KEY_SRS, JSON.stringify(srsData));
+      safeLocalStorageSet(STORAGE_KEY_SRS, JSON.stringify(srsData));
     }
 
     function saveSettings() {
-      localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
+      safeLocalStorageSet(STORAGE_KEY_SETTINGS, JSON.stringify(appSettings));
     }
 
     /********************************************************************
@@ -3461,7 +3483,7 @@
           <span class="pronun-score-pill">${res.score} / 100đ</span>
         </div>
         <div class="pronun-diff-line zh-text">${diffHtml}</div>
-        <div class="pronun-heard">🎤 Máy nhận được: “<span class="zh-text">${res.heard || "(Không nghe rõ tiếng Trung)"}</span>”</div>
+        <div class="pronun-heard">🎤 Máy nhận được: “<span class="zh-text">${escapeHtml(res.heard || "(Không nghe rõ tiếng Trung)")}</span>”</div>
         <div style="font-size:0.78rem; color:#334155; margin-top:4px; padding-top:4px; border-top:1px dashed rgba(0,0,0,0.1);">${coaching}</div>
       `;
     }
@@ -3498,13 +3520,14 @@
         keys.sort((a, b) => (pronunScores[a].updatedAt || 0) - (pronunScores[b].updatedAt || 0));
         keys.slice(0, keys.length - 60).forEach(k => delete pronunScores[k]);
       }
-      localStorage.setItem(STORAGE_KEY_PRONUN, JSON.stringify(pronunScores));
+      safeLocalStorageSet(STORAGE_KEY_PRONUN, JSON.stringify(pronunScores));
       updateScoresAndTodayStatus();
       updateStorageUsageDisplay();
       return pronunScores[key];
     }
 
     let currentMicCallback = null;
+    let micStopFallbackTimer = null;
 
     function hideMicLiveBar() {
       const bar = document.getElementById("micLiveBar");
@@ -3513,6 +3536,10 @@
 
     function stopActiveRecognition(abortMode = true) {
       hideMicLiveBar();
+      if (micStopFallbackTimer) {
+        clearTimeout(micStopFallbackTimer);
+        micStopFallbackTimer = null;
+      }
       if (activeRecognition) {
         try {
           if (abortMode) activeRecognition.abort();
@@ -3527,7 +3554,7 @@
       }
     }
 
-    function startPronunciationCheck({ targetText, storageKey, btnEl, feedbackBoxEl = null, onScored }) {
+    function startPronunciationCheck({ targetText, storageKey, btnEl, feedbackBoxEl = null, onScored, onEndedWithoutScore = null }) {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
         if (feedbackBoxEl) {
@@ -3535,6 +3562,7 @@
           feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("unsupported");
         }
         showToast("Trình duyệt này chưa hỗ trợ nhận diện giọng nói.");
+        if (onEndedWithoutScore) onEndedWithoutScore("unsupported");
         return;
       }
 
@@ -3596,6 +3624,24 @@
         }
       }
 
+      rec._forceFinishFromUserStop = () => {
+        if (finalized) return;
+        if (latestInterim) {
+          finalizeWithBest(latestInterim, latestConf);
+          return;
+        }
+        micStopFallbackTimer = setTimeout(() => {
+          if (!finalized && activeRecognition === rec) {
+            stopActiveRecognition(true);
+            if (feedbackBoxEl) {
+              feedbackBoxEl.className = "pronun-result visible retry";
+              feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("no-speech");
+            }
+            if (onEndedWithoutScore) onEndedWithoutScore("no-speech");
+          }
+        }, 1200);
+      };
+
       rec.onresult = event => {
         let interim = "";
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -3625,7 +3671,7 @@
           latestInterim = interim;
           if (liveTextEl) liveTextEl.textContent = `Đang nghe: “${interim}”`;
           if (feedbackBoxEl) {
-            feedbackBoxEl.innerHTML = `<div style="font-weight:700; color:#dc2626;">🎙️ Đang nhận diện: <span class="zh-text" style="color:#0f172a;">“${interim}”</span></div>`;
+            feedbackBoxEl.innerHTML = `<div style="font-weight:700; color:#dc2626;">🎙️ Đang nhận diện: <span class="zh-text" style="color:#0f172a;">“${escapeHtml(interim)}”</span></div>`;
           }
         }
       };
@@ -3648,6 +3694,9 @@
           showToast("Lỗi micro: " + err.error);
         }
         stopActiveRecognition(true);
+        if (!finalized && err.error !== "aborted" && onEndedWithoutScore) {
+          onEndedWithoutScore(err.error);
+        }
       };
 
       rec.onend = () => {
@@ -3658,8 +3707,12 @@
             feedbackBoxEl.className = "pronun-result visible retry";
             feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("no-speech");
           }
-          if (activeRecognition === rec) {
+          const wasActive = activeRecognition === rec;
+          if (wasActive) {
             stopActiveRecognition(true);
+            if (!finalized && !lastErrorCode && onEndedWithoutScore) {
+              onEndedWithoutScore("no-speech");
+            }
           }
         }
       };
@@ -3673,10 +3726,14 @@
           feedbackBoxEl.innerHTML = renderPronunDiagnosticHtml("not-allowed");
         }
         showToast("Không khởi động được micro: " + e.message);
+        if (onEndedWithoutScore) onEndedWithoutScore("start-failed");
       }
     }
 
     document.getElementById("btnStopAndScoreMic").addEventListener("click", () => {
+      if (activeRecognition && typeof activeRecognition._forceFinishFromUserStop === "function") {
+        activeRecognition._forceFinishFromUserStop();
+      }
       stopActiveRecognition(false);
     });
 
@@ -3744,9 +3801,10 @@
       const p2Correct = Object.values(part2State).filter(s => s.status === "correct").length;
       document.getElementById("scorePart2").textContent = `${p2Correct}/${p2Total}`;
 
-      const p3Total = (currentLesson.part3_dialogue.comprehension || []).length;
+      const p3Comp = (currentLesson.part3_dialogue && currentLesson.part3_dialogue.comprehension) || [];
+      const p3Total = p3Comp.length;
       let p3Correct = 0;
-      (currentLesson.part3_dialogue.comprehension || []).forEach((item, idx) => {
+      p3Comp.forEach((item, idx) => {
         if (part3CompState[idx] === item.correct) p3Correct++;
       });
       document.getElementById("scorePart3").textContent = `${p3Correct}/${p3Total}`;
@@ -3856,7 +3914,8 @@
       const vocabReviewed = currentLesson.vocab.filter(v => getSrsCard(v.hanzi).reps > 0).length;
       const p1Correct = Object.values(part1State).filter(s => s.status === "correct").length;
       const p2Correct = Object.values(part2State).filter(s => s.status === "correct").length;
-      const p3Correct = (currentLesson.part3_dialogue.comprehension || []).filter((item, idx) => part3CompState[idx] === item.correct).length;
+      const p3CompList = (currentLesson.part3_dialogue && currentLesson.part3_dialogue.comprehension) || [];
+      const p3Correct = p3CompList.filter((item, idx) => part3CompState[idx] === item.correct).length;
       const row = [
         todayKey,
         currentLesson.id,
@@ -3865,7 +3924,7 @@
         `${vocabReviewed} / ${currentLesson.vocab.length}`,
         `${p1Correct} / ${currentLesson.part1_scramble.length}`,
         `${p2Correct} / ${currentLesson.part2_translate.length}`,
-        `${p3Correct} / ${(currentLesson.part3_dialogue.comprehension || []).length}`,
+        `${p3Correct} / ${p3CompList.length}`,
         `SRS Chu kỳ: 20p -> 1d -> 3d -> 7d -> 14d -> 30d`
       ].join("\t");
       try {
@@ -3959,28 +4018,33 @@
       }
     }
 
-    function renderRadicalChipsHtml(hanzi) {
+    function renderRadicalChipsHtml(hanzi, aiRadicalHint = "") {
       const chars = [...normalizeZh(hanzi)];
       if (!chars.length) return "";
+      let missingSome = false;
       const rows = chars
         .map(ch => {
           const info = CHAR_RADICALS_DB[ch];
           if (info) {
-            return `<div style="display:flex; flex-direction:column; gap:2px; padding:5px 7px; background:#fff; border:1px solid #c7d2fe; border-radius:8px; cursor:pointer;" data-lookup="${ch}">
+            return `<div style="display:flex; flex-direction:column; gap:2px; padding:5px 7px; background:#fff; border:1px solid #c7d2fe; border-radius:8px; cursor:pointer;" data-lookup="${escapeHtml(ch)}">
               <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:0.78rem;">
-                <span><strong class="zh-text" style="font-size:0.95rem; color:#0f172a;">${ch}</strong> <span style="color:#64748b;">(${info.py})</span> • Bộ <strong class="zh-text" style="color:#4f46e5;">${info.rad}</strong> (${info.radName})</span>
+                <span><strong class="zh-text" style="font-size:0.95rem; color:#0f172a;">${escapeHtml(ch)}</strong> <span style="color:#64748b;">(${escapeHtml(info.py)})</span> • Bộ <strong class="zh-text" style="color:#4f46e5;">${escapeHtml(info.rad)}</strong> (${escapeHtml(info.radName)})</span>
                 <span style="font-size:0.7rem; color:#4338ca; background:#eef2ff; padding:1px 6px; border-radius:999px; font-weight:700;">${info.strokes ? `${info.strokes} nét` : "Chi tiết"}</span>
               </div>
-              ${info.parts ? `<div style="font-size:0.74rem; color:#334155;">↳ <em>${info.struct || "Chiết tự"}:</em> ${info.parts}</div>` : ""}
+              ${info.parts ? `<div style="font-size:0.74rem; color:#334155;">↳ <em>${escapeHtml(info.struct || "Chiết tự")}:</em> ${escapeHtml(info.parts)}</div>` : ""}
             </div>`;
           }
-          return `<button type="button" class="radical-chip" data-lookup="${ch}"><span class="r-char zh-text">${ch}</span><span>Tra chữ</span></button>`;
+          missingSome = true;
+          return `<button type="button" class="radical-chip" data-lookup="${escapeHtml(ch)}"><span class="r-char zh-text">${escapeHtml(ch)}</span><span>Tra chữ</span></button>`;
         })
         .join("");
+      const aiNoteHtml = missingSome && aiRadicalHint
+        ? `<div style="font-size:0.74rem; color:#334155; background:#fff; border:1px dashed #c7d2fe; border-radius:8px; padding:5px 7px;">🧩 ${escapeHtml(aiRadicalHint)}</div>`
+        : "";
       return `
         <div class="radical-section">
           <div class="radical-title"><span>🧱 Bộ thủ & Chiết tự (Giáo trình Hán ngữ)</span><span style="font-weight:500; color:#64748b;">Chạm xem chi tiết</span></div>
-          <div style="display:flex; flex-direction:column; gap:5px;">${rows}</div>
+          <div style="display:flex; flex-direction:column; gap:5px;">${rows}${aiNoteHtml}</div>
         </div>
       `;
     }
@@ -4019,10 +4083,10 @@
           const isLessonWord = highlightLesson && lessonVocabSet.has(token);
           const info = dictMap.get(token);
           const titleAttr = info ? `${token} (${info.py}): ${info.meaning}` : `Chạm để tra "${token}"`;
-          out += `<span class="zh-word-tap ${isLessonWord ? "vocab-highlight" : ""}" data-lookup="${token}" title="${titleAttr}">${token}</span>`;
+          out += `<span class="zh-word-tap ${isLessonWord ? "vocab-highlight" : ""}" data-lookup="${escapeHtml(token)}" title="${escapeHtml(titleAttr)}">${escapeHtml(token)}</span>`;
           i += token.length;
         } else {
-          out += ch;
+          out += escapeHtml(ch);
           i++;
         }
       }
@@ -4160,7 +4224,7 @@
 
           <div class="vocab-meaning-box">🇻🇳 ${v.meaning}</div>
 
-          ${renderRadicalChipsHtml(v.hanzi)}
+          ${renderRadicalChipsHtml(v.hanzi, v.radicals || "")}
 
           <div class="vocab-usage-box">
             <strong>📌 Cách dùng:</strong> ${v.usage || "Dùng trực tiếp trong câu giao tiếp HSK 2."}
@@ -4318,7 +4382,7 @@
         const card = document.createElement("div");
         card.className = `q-card ${st.status || ""} ${st.forcePinyin ? "force-show-pinyin" : ""}`;
 
-        const assembledWords = st.selectedIndices.map(wIdx => q.words[wIdx]);
+        const assembledWords = st.selectedIndices.map(wIdx => q.words[wIdx]).filter(Boolean);
         const assembledHanzi = assembledWords.map(w => w.hanzi).join("");
 
         card.innerHTML = `
@@ -4442,7 +4506,7 @@
       currentLesson.part1_scramble.forEach(q => checkSinglePart1(q.id));
       renderPart1();
       updateScoresAndTodayStatus();
-      showToast("Đã chấm điểm 15 câu Bước 2!");
+      showToast(`Đã chấm điểm ${currentLesson.part1_scramble.length} câu Bước 2!`);
     });
 
     document.getElementById("btnResetAllPart1").addEventListener("click", () => {
@@ -4596,7 +4660,7 @@
       currentLesson.part2_translate.forEach(q => checkSinglePart2(q.id));
       renderPart2();
       updateScoresAndTodayStatus();
-      showToast("Đã chấm điểm 15 câu Bước 3!");
+      showToast(`Đã chấm điểm ${currentLesson.part2_translate.length} câu Bước 3!`);
     });
 
     document.getElementById("btnShowAllPart2").addEventListener("click", () => {
@@ -4620,12 +4684,13 @@
     }
 
     function renderPart3() {
-      const dlg = currentLesson.part3_dialogue;
-      document.getElementById("dialogueScenario").innerHTML = `<strong>🎬 Bối cảnh:</strong> ${dlg.scenario}`;
+      const dlg = currentLesson.part3_dialogue || { scenario: "", lines: [], comprehension: [] };
+      const dlgLines = Array.isArray(dlg.lines) ? dlg.lines : [];
+      document.getElementById("dialogueScenario").innerHTML = `<strong>🎬 Bối cảnh:</strong> ${escapeHtml(dlg.scenario || "")}`;
 
       const listEl = document.getElementById("dialogueList");
       listEl.innerHTML = "";
-      dlg.lines.forEach((line, idx) => {
+      dlgLines.forEach((line, idx) => {
         const dlgKey = `${currentLesson.id}::dlg::${idx}`;
         const dlgPronun = pronunScores[dlgKey];
         const dlgMeta = dlgPronun ? getPronunRatingMeta(dlgPronun.score) : null;
@@ -4824,6 +4889,16 @@
             if (isSeqDialogueRecording) {
               setTimeout(recordNextLine, 700);
             }
+          },
+          onEndedWithoutScore: errCode => {
+            if (!isSeqDialogueRecording) return;
+            isSeqDialogueRecording = false;
+            btn.classList.remove("listening");
+            btn.textContent = "🎙️ Đọc nối tiếp cả đoạn";
+            document.querySelectorAll(".dialogue-item.playing-line").forEach(el => el.classList.remove("playing-line"));
+            if (errCode === "no-speech") {
+              showToast(`⏸️ Đã tạm dừng ở câu #${curIdx + 1} vì chưa thu được tiếng nói.`);
+            }
           }
         });
       }
@@ -4836,7 +4911,7 @@
       Object.keys(pronunScores).forEach(k => {
         if (k.startsWith(prefix)) delete pronunScores[k];
       });
-      localStorage.setItem(STORAGE_KEY_PRONUN, JSON.stringify(pronunScores));
+      safeLocalStorageSet(STORAGE_KEY_PRONUN, JSON.stringify(pronunScores));
       renderPart3();
       updateScoresAndTodayStatus();
       showToast("Đã xóa điểm đọc hội thoại.");
@@ -5117,7 +5192,9 @@
     // Tạo file lịch .ics nhắc hàng ngày cho iPhone 17 (iOS Calendar)
     document.getElementById("btnDownloadIcs").addEventListener("click", () => {
       const timeStr = document.getElementById("dailyReminderTime").value || "20:00";
-      const [hh, mm] = timeStr.split(":");
+      const [hhRaw, mmRaw] = timeStr.split(":");
+      const hh = String(hhRaw || "20").padStart(2, "0");
+      const mm = String(mmRaw || "00").padStart(2, "0");
       const now = new Date();
       const dtStart = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}T${hh}${mm}00`;
       const appUrl = window.location.href.startsWith("http") ? window.location.href : "https://nguyenhuonghr0412-alt.github.io/hsk2-study/";
@@ -5274,7 +5351,7 @@
       if ("caches" in window) {
         try {
           const keys = await caches.keys();
-          await Promise.all(keys.filter(k => k !== "hsk2-lab-v4").map(k => caches.delete(k)));
+          await Promise.all(keys.filter(k => k !== "hsk2-lab-v10").map(k => caches.delete(k)));
         } catch (e) {}
       }
       renderVocabSection();
@@ -5312,20 +5389,29 @@
       sel.onchange = () => loadLesson(allLessons[parseInt(sel.value, 10) || 0]);
     }
 
+    function isCustomImportedLesson(lessonId) {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LESSONS) || "[]");
+      return Array.isArray(saved) && saved.some(l => l && l.id === lessonId);
+    }
+
     function loadLesson(lesson) {
       currentLesson = lesson;
       document.getElementById("lessonTitle").textContent = lesson.title;
+      const totalExercises = (lesson.part1_scramble || []).length + (lesson.part2_translate || []).length;
       document.getElementById("lessonMeta").textContent =
-        `Ngày bài học: ${lesson.date || getTodayDateStr()} • ${lesson.vocab.length} từ vựng • 30 câu thực hành + Hội thoại`;
+        `Ngày bài học: ${lesson.date || getTodayDateStr()} • ${lesson.vocab.length} từ vựng • ${totalExercises} câu thực hành + Hội thoại`;
       document.getElementById("vocabCountBadge").textContent = lesson.vocab.length;
 
+      const delBtn = document.getElementById("btnDeleteImportedLesson");
+      if (delBtn) delBtn.style.display = isCustomImportedLesson(lesson.id) ? "inline-flex" : "none";
+
       part1State = {};
-      lesson.part1_scramble.forEach(q => {
+      (lesson.part1_scramble || []).forEach(q => {
         part1State[q.id] = { selectedIndices: [], status: null, showAnswer: false, forcePinyin: false };
       });
 
       part2State = {};
-      lesson.part2_translate.forEach(q => {
+      (lesson.part2_translate || []).forEach(q => {
         part2State[q.id] = { text: "", status: null, showAnswer: false, showHint: false, forcePinyin: false };
       });
 
@@ -5339,35 +5425,117 @@
       updateScoresAndTodayStatus();
     }
 
+    document.getElementById("btnDeleteImportedLesson").addEventListener("click", () => {
+      if (!isCustomImportedLesson(currentLesson.id)) return;
+      if (!confirm(`Xóa bài học đã nạp "${currentLesson.title}" khỏi thiết bị này?`)) return;
+      const delId = currentLesson.id;
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LESSONS) || "[]").filter(l => l && l.id !== delId);
+      safeLocalStorageSet(STORAGE_KEY_LESSONS, JSON.stringify(saved));
+      const idx = allLessons.findIndex(l => l.id === delId);
+      if (idx !== -1) allLessons.splice(idx, 1);
+      selectedBatchIdx = 0;
+      initLessonSelect();
+      loadLesson(allLessons[0]);
+      updateStorageUsageDisplay();
+      showToast("🗑️ Đã xóa bài học đã nạp.");
+    });
+
     // Modal Nhập bài học mới (3 chế độ: Ảnh/Video AI, Dán chữ nhanh, JSON)
     const importModal = document.getElementById("importModal");
     const GEMINI_KEY_STORAGE = "hsk2_sc_gemini_api_key_v1";
 
-    function addImportedLesson(parsed) {
-      if (!parsed.title || !Array.isArray(parsed.vocab) || parsed.vocab.length === 0) {
-        throw new Error("Dữ liệu thiếu tên bài học hoặc danh sách từ vựng.");
-      }
-      parsed.id = parsed.id || "lesson-" + Date.now();
-      parsed.date = parsed.date || getTodayDateStr();
-      parsed.grammarNotes = parsed.grammarNotes || [];
-      parsed.part1_scramble = parsed.part1_scramble || [];
-      parsed.part2_translate = parsed.part2_translate || [];
-      parsed.part3_dialogue = parsed.part3_dialogue || {
-        scenario: "Hội thoại thực hành từ vựng vừa nạp.",
-        lines: parsed.vocab.slice(0, 6).map((v, idx) => ({
-          speaker: idx % 2 === 0 ? "A" : "B",
-          name: idx % 2 === 0 ? "小王 (Tiểu Vương)" : "李娜 (Lý Na)",
-          hanzi: v.exampleZh || v.hanzi,
-          pinyin: v.examplePy || v.pinyin || "",
-          vi: v.exampleVi || v.meaning || ""
-        })),
-        comprehension: []
-      };
+    function normalizeImportedLessonData(parsed) {
+      const vocab = (Array.isArray(parsed.vocab) ? parsed.vocab : [])
+        .map(v => ({
+          hanzi: normalizeZh(v?.hanzi) || String(v?.hanzi || "").trim(),
+          pinyin: String(v?.pinyin || "").trim(),
+          pos: String(v?.pos || "Từ vựng").trim(),
+          meaning: String(v?.meaning || "").trim(),
+          usage: String(v?.usage || "").trim(),
+          radicals: String(v?.radicals || "").trim(),
+          exampleZh: String(v?.exampleZh || "").trim(),
+          examplePy: String(v?.examplePy || "").trim(),
+          exampleVi: String(v?.exampleVi || "").trim(),
+          visual: String(v?.visual || "📘"),
+          illustration: String(v?.illustration || "checklist")
+        }))
+        .filter(v => v.hanzi);
 
+      if (!parsed.title || vocab.length === 0) {
+        throw new Error("Dữ liệu thiếu tên bài học hoặc danh sách từ vựng hợp lệ.");
+      }
+
+      const part1_scramble = (Array.isArray(parsed.part1_scramble) ? parsed.part1_scramble : []).map((q, idx) => ({
+        id: Number.isInteger(q?.id) ? q.id : idx + 1,
+        vi: String(q?.vi || "").trim(),
+        words: (Array.isArray(q?.words) ? q.words : []).map(w =>
+          typeof w === "string" ? { hanzi: w, pinyin: "" } : { hanzi: String(w?.hanzi || ""), pinyin: String(w?.pinyin || "") }
+        ).filter(w => w.hanzi),
+        answer: String(q?.answer || "").trim(),
+        accepted: Array.isArray(q?.accepted) ? q.accepted : [],
+        pinyin: String(q?.pinyin || "").trim(),
+        note: String(q?.note || "").trim()
+      }));
+
+      const part2_translate = (Array.isArray(parsed.part2_translate) ? parsed.part2_translate : []).map((q, idx) => ({
+        id: Number.isInteger(q?.id) ? q.id : idx + 1,
+        context: String(q?.context || "Đời sống"),
+        contextType: q?.contextType === "work" ? "work" : "life",
+        vi: String(q?.vi || "").trim(),
+        hint: String(q?.hint || "").trim(),
+        keywords: Array.isArray(q?.keywords) ? q.keywords : [],
+        answer: String(q?.answer || "").trim(),
+        accepted: Array.isArray(q?.accepted) ? q.accepted : [],
+        pinyin: String(q?.pinyin || "").trim(),
+        note: String(q?.note || "").trim()
+      }));
+
+      const rawDlg = parsed.part3_dialogue || {};
+      const dlgLines = Array.isArray(rawDlg.lines) && rawDlg.lines.length > 0
+        ? rawDlg.lines.map((l, idx) => ({
+            speaker: l?.speaker === "B" ? "B" : (idx % 2 === 0 ? "A" : "B"),
+            name: String(l?.name || (idx % 2 === 0 ? "小王 (Tiểu Vương)" : "李娜 (Lý Na)")),
+            hanzi: String(l?.hanzi || ""),
+            pinyin: String(l?.pinyin || ""),
+            vi: String(l?.vi || "")
+          })).filter(l => l.hanzi)
+        : vocab.slice(0, 6).map((v, idx) => ({
+            speaker: idx % 2 === 0 ? "A" : "B",
+            name: idx % 2 === 0 ? "小王 (Tiểu Vương)" : "李娜 (Lý Na)",
+            hanzi: v.exampleZh || v.hanzi,
+            pinyin: v.examplePy || v.pinyin || "",
+            vi: v.exampleVi || v.meaning || ""
+          }));
+
+      const dlgComp = (Array.isArray(rawDlg.comprehension) ? rawDlg.comprehension : []).map(c => ({
+        q: String(c?.q || ""),
+        options: Array.isArray(c?.options) ? c.options.map(String) : [],
+        correct: Number.isInteger(c?.correct) ? c.correct : 0,
+        explain: String(c?.explain || "")
+      })).filter(c => c.q && c.options.length > 0);
+
+      return {
+        id: parsed.id || "lesson-" + Date.now(),
+        title: String(parsed.title).trim(),
+        date: parsed.date || getTodayDateStr(),
+        vocab,
+        grammarNotes: Array.isArray(parsed.grammarNotes) ? parsed.grammarNotes : [],
+        part1_scramble,
+        part2_translate,
+        part3_dialogue: {
+          scenario: String(rawDlg.scenario || "Hội thoại thực hành từ vựng vừa nạp."),
+          lines: dlgLines,
+          comprehension: dlgComp
+        }
+      };
+    }
+
+    function addImportedLesson(rawParsed) {
+      const parsed = normalizeImportedLessonData(rawParsed);
       allLessons.unshift(parsed);
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_LESSONS) || "[]");
       saved.unshift(parsed);
-      localStorage.setItem(STORAGE_KEY_LESSONS, JSON.stringify(saved));
+      safeLocalStorageSet(STORAGE_KEY_LESSONS, JSON.stringify(saved));
       selectedBatchIdx = 0;
       initLessonSelect();
       loadLesson(parsed);
@@ -5404,6 +5572,36 @@
 
     document.getElementById("geminiApiKeyInput").addEventListener("change", () => persistGeminiKeyFromInput(false));
     document.getElementById("btnSaveGeminiKey").addEventListener("click", () => persistGeminiKeyFromInput(true));
+    document.getElementById("btnTestGeminiKey").addEventListener("click", async () => {
+      const val = document.getElementById("geminiApiKeyInput").value.trim();
+      const hintEl = document.getElementById("geminiKeySavedHint");
+      if (!val) {
+        if (hintEl) hintEl.textContent = "⚠️ Vui lòng dán Gemini API Key vào ô trước khi kiểm tra.";
+        return;
+      }
+      persistGeminiKeyFromInput(false);
+      if (hintEl) hintEl.textContent = "⏳ Đang kiểm tra kết nối tới Google AI Studio...";
+      try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(val)}&pageSize=100`);
+        const json = await resp.json().catch(() => ({}));
+        if (!resp.ok) {
+          const msg = json?.error?.message || `HTTP ${resp.status}`;
+          if (hintEl) hintEl.innerHTML = `<span style="color:#dc2626;">❌ Key chưa dùng được: ${escapeHtml(msg)}</span>`;
+          return;
+        }
+        const flashModels = (json.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map(m => String(m.name || "").replace(/^models\//, ""))
+          .filter(n => n.includes("gemini") && n.includes("flash") && n !== "gemini-2.5-flash" && !n.includes("tts") && !n.includes("image"));
+        const preview = flashModels.slice(0, 4).join(", ") || "Interactions API (gemini-3.5-flash-lite)";
+        if (hintEl) {
+          hintEl.innerHTML = `<span style="color:#15803d;">✅ Key hoạt động tốt (đuôi <code>...${escapeHtml(val.slice(-4))}</code>)! Model sẵn sàng: <code>${escapeHtml(preview)}</code></span>`;
+        }
+        showToast("✅ Gemini API Key kết nối thành công!");
+      } catch (err) {
+        if (hintEl) hintEl.innerHTML = `<span style="color:#dc2626;">❌ Lỗi mạng khi kiểm tra Key: ${escapeHtml(err.message)}</span>`;
+      }
+    });
     document.getElementById("btnCloseImportModal").addEventListener("click", () => importModal.classList.remove("open"));
 
     document.querySelectorAll(".import-tab-btn").forEach(btn => {
@@ -5437,7 +5635,48 @@
       return "image/jpeg";
     }
 
-    function fileToMediaItem(file) {
+    async function compressImageIfNeeded(file) {
+      const mime = inferMediaMimeType(file);
+      const isCompressibleImage = /^image\/(png|jpeg|jpg|webp)$/i.test(mime) && file.size > 450 * 1024;
+      if (!isCompressibleImage) return null;
+      try {
+        const dataUrl = await new Promise((res, rej) => {
+          const r = new FileReader();
+          r.onload = () => res(r.result);
+          r.onerror = rej;
+          r.readAsDataURL(file);
+        });
+        const img = await new Promise((res, rej) => {
+          const im = new Image();
+          im.onload = () => res(im);
+          im.onerror = rej;
+          im.src = dataUrl;
+        });
+        const maxEdge = 1600;
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (!w || !h) return null;
+        if (Math.max(w, h) > maxEdge) {
+          const scale = maxEdge / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressedUrl = canvas.toDataURL("image/jpeg", 0.86);
+        const base64 = compressedUrl.split(",")[1] || "";
+        return base64 ? { mimeType: "image/jpeg", data: base64, kind: "image" } : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function fileToMediaItem(file) {
+      const compressed = await compressImageIfNeeded(file);
+      if (compressed) return compressed;
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -5517,11 +5756,16 @@
         if (discovered.length === 0) return { list: preferredOrder, discovered: [] };
 
         const scoreModel = name => {
+          if (name === "gemini-2.5-flash") return 9999; // Legacy blocked for new keys
           const idx = preferredOrder.indexOf(name);
           if (idx !== -1) return idx;
-          if (name === "gemini-2.5-flash") return 999; // Legacy blocked for new keys
-          if (name.startsWith("gemini-3") || name.startsWith("gemini-4")) return 50;
-          return 100;
+          const verMatch = name.match(/^gemini-(\d+(?:\.\d+)?)/);
+          if (verMatch) {
+            const ver = parseFloat(verMatch[1]);
+            // Higher Gemini generation number ranks earlier (e.g., 4.0 -> 30, 3.7 -> 33)
+            return Math.max(10, Math.round(100 - ver * 10) + (name.includes("lite") ? 1 : 0));
+          }
+          return 200;
         };
         const merged = Array.from(new Set([...preferredOrder.filter(n => discovered.includes(n)), ...discovered, ...preferredOrder]))
           .sort((a, b) => scoreModel(a) - scoreModel(b));
@@ -5529,6 +5773,14 @@
       } catch (_) {
         return { list: preferredOrder, discovered: [] };
       }
+    }
+
+    function makeGeminiApiError(status, msg) {
+      const err = new Error(msg);
+      if (status === 401 || status === 403 || /api[_\s-]?key[_\s-]?(not[_\s-]?valid|invalid|expired)|permission[_\s-]?denied/i.test(msg)) {
+        err.isAuthError = true;
+      }
+      return err;
     }
 
     async function callInteractionsEndpoint(apiKey, modelName, mediaItems, promptText) {
@@ -5546,7 +5798,7 @@
       const jsonResp = await resp.json().catch(() => ({}));
       if (!resp.ok) {
         const msg = jsonResp?.error?.message || jsonResp?.message || `HTTP ${resp.status}`;
-        throw new Error(msg);
+        throw makeGeminiApiError(resp.status, msg);
       }
       const rawText = extractTextFromInteractionsPayload(jsonResp);
       if (!rawText) throw new Error("Interactions API không trả về text.");
@@ -5576,7 +5828,7 @@
         if (resp.status === 400 && useJsonMime && /response_?mime_?type|generation_?config|json/i.test(msg)) {
           return callGenerateContentEndpoint(apiKey, modelName, mediaItems, promptText, false);
         }
-        throw new Error(msg);
+        throw makeGeminiApiError(resp.status, msg);
       }
       const rawText = extractTextFromGenerateContentPayload(jsonResp);
       if (!rawText) throw new Error("Không nhận được nội dung văn bản từ model.");
@@ -5594,24 +5846,28 @@
         return;
       }
 
-      const totalBytes = files.reduce((s, f) => s + f.size, 0);
-      if (totalBytes > 18 * 1024 * 1024) {
-        statusEl.textContent = "⚠️ Tổng dung lượng ảnh/video quá 18 MB. Hãy cắt video ngắn (< 15 giây) hoặc chụp 2–4 ảnh màn hình nhé!";
+      const rawVideoBytes = files.filter(f => inferMediaMimeType(f).startsWith("video/")).reduce((s, f) => s + f.size, 0);
+      if (rawVideoBytes > 18 * 1024 * 1024) {
+        statusEl.textContent = "⚠️ Dung lượng video quá 18 MB. Hãy cắt video ngắn (< 15–20 giây) hoặc chụp 2–8 ảnh màn hình nhé!";
         return;
       }
 
-      localStorage.setItem(GEMINI_KEY_STORAGE, apiKey);
+      safeLocalStorageSet(GEMINI_KEY_STORAGE, apiKey);
       const btn = document.getElementById("btnAiParseMedia");
       btn.disabled = true;
-      statusEl.textContent = "⏳ Đang gửi ảnh/video lên Gemini AI để trích xuất từ vựng, bộ thủ & tạo bài tập...";
+      statusEl.textContent = "⏳ Đang tối ưu ảnh/video và gửi lên Gemini AI...";
 
       try {
         const mediaItems = await Promise.all(files.map(fileToMediaItem));
+        const encodedBytes = mediaItems.reduce((s, m) => s + Math.ceil((m.data.length * 3) / 4), 0);
+        if (encodedBytes > 18.5 * 1024 * 1024) {
+          throw new Error("Tổng dung lượng sau nén vẫn vượt 18 MB. Hãy chia thành ít ảnh/video hơn.");
+        }
         const promptText = `Bạn là trợ lý tiếng Trung HSK 2 (Super Chinese). Hãy trích xuất TOÀN BỘ từ vựng và ngữ pháp từ ảnh/video bài học đính kèm và trả về DUY NHẤT 1 đối tượng JSON hợp lệ (không bọc markdown backticks) theo đúng schema:
 {
   "title": "Tên chủ đề bài học (HSK 2)",
   "grammarNotes": [{"pattern": "...", "meaning": "...", "exampleZh": "...", "examplePy": "...", "exampleVi": "..."}],
-  "vocab": [{"hanzi": "...", "pinyin": "...", "pos": "Động từ/Danh từ/...", "meaning": "nghĩa tiếng Việt", "usage": "cách dùng ngắn gọn", "exampleZh": "...", "examplePy": "...", "exampleVi": "...", "visual": "📘", "illustration": "checklist"}],
+  "vocab": [{"hanzi": "...", "pinyin": "...", "pos": "Động từ/Danh từ/...", "meaning": "nghĩa tiếng Việt", "radicals": "Chữ (Bộ ..., ... nét)", "usage": "cách dùng ngắn gọn", "exampleZh": "...", "examplePy": "...", "exampleVi": "...", "visual": "📘", "illustration": "checklist"}],
   "part1_scramble": [{"id": 1, "vi": "...", "words": [{"hanzi": "...", "pinyin": "..."}], "answer": "...", "accepted": ["..."], "pinyin": "...", "note": "..."}],
   "part2_translate": [{"id": 1, "context": "Đời sống", "contextType": "life", "vi": "...", "hint": "...", "keywords": ["..."], "answer": "...", "accepted": ["..."], "pinyin": "...", "note": "..."}],
   "part3_dialogue": {"scenario": "...", "lines": [{"speaker": "A", "name": "小王", "hanzi": "...", "pinyin": "...", "vi": "..."}], "comprehension": [{"q": "...", "options": ["A", "B", "C"], "correct": 0, "explain": "..."}]}
@@ -5630,6 +5886,9 @@ Hãy tạo ít nhất 8-15 câu cho part1_scramble, 8-15 câu cho part2_translat
             rawText = await callInteractionsEndpoint(apiKey, mName, mediaItems, promptText);
             if (rawText) break;
           } catch (e) {
+            if (e.isAuthError) {
+              throw new Error(`API Key không hợp lệ hoặc đã bị thu hồi (${e.message}). Hãy bấm 🔌 Kiểm tra Key hoặc tạo key mới tại aistudio.google.com.`);
+            }
             attemptErrors.push(`[interactions/${mName}]: ${e.message}`);
           }
         }
@@ -5642,6 +5901,9 @@ Hãy tạo ít nhất 8-15 câu cho part1_scramble, 8-15 câu cho part2_translat
               rawText = await callGenerateContentEndpoint(apiKey, mName, mediaItems, promptText, true);
               if (rawText) break;
             } catch (e) {
+              if (e.isAuthError) {
+                throw new Error(`API Key không hợp lệ hoặc đã bị thu hồi (${e.message}). Hãy bấm 🔌 Kiểm tra Key hoặc tạo key mới tại aistudio.google.com.`);
+              }
               attemptErrors.push(`[${mName}]: ${e.message}`);
             }
           }

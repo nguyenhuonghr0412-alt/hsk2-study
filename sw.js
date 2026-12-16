@@ -1,4 +1,4 @@
-const CACHE_NAME = "hsk2-lab-v9";
+const CACHE_NAME = "hsk2-lab-v10";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg", "./vocab.json"];
 
 self.addEventListener("install", event => {
