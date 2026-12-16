@@ -2187,7 +2187,7 @@
   <div class="modal-backdrop" id="importModal">
     <div class="modal-card" style="max-height:90vh; overflow-y:auto;">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>📥 Thêm Bài Học Mới (Không cần biết code)</h3>
+        <h3>📥 Thêm Bài Học Mới <span style="font-size:0.7rem; font-weight:700; color:var(--primary); background:#eef2ff; padding:2px 6px; border-radius:999px; vertical-align:middle;">v9</span></h3>
         <button class="btn btn-outline btn-sm" id="btnCloseImportModal">✕</button>
       </div>
 
@@ -5425,17 +5425,162 @@
       prev.textContent = `Đã chọn ${files.length} file: ${files.map(f => `${f.name} (${Math.round(f.size / 1024)} KB)`).join(", ")}`;
     });
 
-    function fileToBase64Part(file) {
+    function inferMediaMimeType(file) {
+      if (file.type) return file.type;
+      const name = (file.name || "").toLowerCase();
+      if (name.endsWith(".png")) return "image/png";
+      if (name.endsWith(".webp")) return "image/webp";
+      if (name.endsWith(".gif")) return "image/gif";
+      if (name.endsWith(".mp4")) return "video/mp4";
+      if (name.endsWith(".mov")) return "video/quicktime";
+      if (name.endsWith(".webm")) return "video/webm";
+      return "image/jpeg";
+    }
+
+    function fileToMediaItem(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
-          const res = reader.result;
-          const base64 = res.split(",")[1];
-          resolve({ inline_data: { mime_type: file.type || "image/jpeg", data: base64 } });
+          const base64 = String(reader.result || "").split(",")[1] || "";
+          const mimeType = inferMediaMimeType(file);
+          const kind = mimeType.startsWith("video/") ? "video" : mimeType.startsWith("audio/") ? "audio" : "image";
+          resolve({ mimeType, data: base64, kind });
         };
         reader.onerror = () => reject(new Error("Không đọc được file " + file.name));
         reader.readAsDataURL(file);
       });
+    }
+
+    function extractJsonFromAiText(rawText) {
+      const cleaned = String(rawText || "").replace(/```json\s*/gi, "").replace(/```/g, "").trim();
+      if (!cleaned) throw new Error("AI trả về nội dung trống.");
+      try {
+        return JSON.parse(cleaned);
+      } catch (_) {
+        const firstBrace = cleaned.indexOf("{");
+        const lastBrace = cleaned.lastIndexOf("}");
+        if (firstBrace !== -1 && lastBrace > firstBrace) {
+          return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+        }
+        throw new Error("AI trả về sai định dạng JSON: " + cleaned.slice(0, 120));
+      }
+    }
+
+    function extractTextFromInteractionsPayload(jsonResp) {
+      const outputs = Array.isArray(jsonResp?.outputs) ? jsonResp.outputs : [];
+      const outputTexts = outputs
+        .filter(o => o && o.type === "text" && typeof o.text === "string" && o.text.trim())
+        .map(o => o.text);
+      if (outputTexts.length > 0) return outputTexts.join("\n");
+
+      const steps = Array.isArray(jsonResp?.steps) ? jsonResp.steps : [];
+      for (let i = steps.length - 1; i >= 0; i--) {
+        const content = Array.isArray(steps[i]?.content) ? steps[i].content : [];
+        const texts = content
+          .filter(c => c && c.type === "text" && typeof c.text === "string" && c.text.trim())
+          .map(c => c.text);
+        if (texts.length > 0) return texts.join("\n");
+      }
+      return jsonResp?.output_text || "";
+    }
+
+    function extractTextFromGenerateContentPayload(jsonResp) {
+      const parts = jsonResp?.candidates?.[0]?.content?.parts || [];
+      const nonThought = parts
+        .filter(p => p && !p.thought && typeof p.text === "string" && p.text.trim())
+        .map(p => p.text);
+      if (nonThought.length > 0) return nonThought.join("\n");
+      const anyText = parts.filter(p => p && typeof p.text === "string" && p.text.trim()).map(p => p.text);
+      return anyText.join("\n");
+    }
+
+    async function discoverAvailableFlashModels(apiKey) {
+      const preferredOrder = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.6-flash",
+        "gemini-3.8-flash",
+        "gemini-3-flash-preview",
+        "gemini-3-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-flash-latest"
+      ];
+      try {
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}&pageSize=100`);
+        if (!resp.ok) return { list: preferredOrder, discovered: [] };
+        const json = await resp.json();
+        const discovered = (json.models || [])
+          .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+          .map(m => String(m.name || "").replace(/^models\//, ""))
+          .filter(n => n.includes("gemini") && n.includes("flash") && !n.includes("tts") && !n.includes("image") && !n.includes("live"));
+
+        if (discovered.length === 0) return { list: preferredOrder, discovered: [] };
+
+        const scoreModel = name => {
+          const idx = preferredOrder.indexOf(name);
+          if (idx !== -1) return idx;
+          if (name === "gemini-2.5-flash") return 999; // Legacy blocked for new keys
+          if (name.startsWith("gemini-3") || name.startsWith("gemini-4")) return 50;
+          return 100;
+        };
+        const merged = Array.from(new Set([...preferredOrder.filter(n => discovered.includes(n)), ...discovered, ...preferredOrder]))
+          .sort((a, b) => scoreModel(a) - scoreModel(b));
+        return { list: merged, discovered };
+      } catch (_) {
+        return { list: preferredOrder, discovered: [] };
+      }
+    }
+
+    async function callInteractionsEndpoint(apiKey, modelName, mediaItems, promptText) {
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/interactions?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: modelName,
+          input: [
+            ...mediaItems.map(m => ({ type: m.kind, data: m.data, mime_type: m.mimeType })),
+            { type: "text", text: promptText }
+          ]
+        })
+      });
+      const jsonResp = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        const msg = jsonResp?.error?.message || jsonResp?.message || `HTTP ${resp.status}`;
+        throw new Error(msg);
+      }
+      const rawText = extractTextFromInteractionsPayload(jsonResp);
+      if (!rawText) throw new Error("Interactions API không trả về text.");
+      return rawText;
+    }
+
+    async function callGenerateContentEndpoint(apiKey, modelName, mediaItems, promptText, useJsonMime = true) {
+      const bodyObj = {
+        contents: [{
+          parts: [
+            ...mediaItems.map(m => ({ inline_data: { mime_type: m.mimeType, data: m.data } })),
+            { text: promptText }
+          ]
+        }]
+      };
+      if (useJsonMime) {
+        bodyObj.generationConfig = { responseMimeType: "application/json" };
+      }
+      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyObj)
+      });
+      const jsonResp = await resp.json().catch(() => ({}));
+      if (!resp.ok) {
+        const msg = jsonResp?.error?.message || `HTTP ${resp.status}`;
+        if (resp.status === 400 && useJsonMime && /response_?mime_?type|generation_?config|json/i.test(msg)) {
+          return callGenerateContentEndpoint(apiKey, modelName, mediaItems, promptText, false);
+        }
+        throw new Error(msg);
+      }
+      const rawText = extractTextFromGenerateContentPayload(jsonResp);
+      if (!rawText) throw new Error("Không nhận được nội dung văn bản từ model.");
+      return rawText;
     }
 
     document.getElementById("btnAiParseMedia").addEventListener("click", async () => {
@@ -5461,7 +5606,7 @@
       statusEl.textContent = "⏳ Đang gửi ảnh/video lên Gemini AI để trích xuất từ vựng, bộ thủ & tạo bài tập...";
 
       try {
-        const mediaParts = await Promise.all(files.map(fileToBase64Part));
+        const mediaItems = await Promise.all(files.map(fileToMediaItem));
         const promptText = `Bạn là trợ lý tiếng Trung HSK 2 (Super Chinese). Hãy trích xuất TOÀN BỘ từ vựng và ngữ pháp từ ảnh/video bài học đính kèm và trả về DUY NHẤT 1 đối tượng JSON hợp lệ (không bọc markdown backticks) theo đúng schema:
 {
   "title": "Tên chủ đề bài học (HSK 2)",
@@ -5473,29 +5618,41 @@
 }
 Hãy tạo ít nhất 8-15 câu cho part1_scramble, 8-15 câu cho part2_translate và 6-8 lượt cho part3_dialogue bám sát từ vựng trích xuất.`;
 
-        const modelCandidates = ["gemini-3.5-flash-lite", "gemini-2.5-flash"];
-        let data = null;
-        let lastErrMsg = "";
-        for (const modelName of modelCandidates) {
-          const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [...mediaParts, { text: promptText }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          });
-          const jsonResp = await resp.json();
-          if (resp.ok) {
-            data = jsonResp;
-            break;
+        const { list: candidateModels, discovered } = await discoverAvailableFlashModels(apiKey);
+        const attemptErrors = [];
+        let rawText = "";
+
+        // 1. Thử Interactions API với gemini-3.5-flash-lite / gemini-3.5-flash trước (theo khuyến nghị mới của Google AI Studio)
+        const interactionModels = ["gemini-3.5-flash-lite", "gemini-3.5-flash"];
+        for (const mName of interactionModels) {
+          try {
+            statusEl.textContent = `⏳ Đang phân tích ảnh/video qua Interactions API (${mName})...`;
+            rawText = await callInteractionsEndpoint(apiKey, mName, mediaItems, promptText);
+            if (rawText) break;
+          } catch (e) {
+            attemptErrors.push(`[interactions/${mName}]: ${e.message}`);
           }
-          lastErrMsg = (jsonResp.error && jsonResp.error.message) || `HTTP ${resp.status}`;
         }
-        if (!data) throw new Error(lastErrMsg || "Không kết nối được Gemini API.");
-        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const cleaned = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
-        const parsed = JSON.parse(cleaned);
+
+        // 2. Fallback sang generateContent với danh sách model khả dụng thực tế từ /v1beta/models
+        if (!rawText) {
+          for (const mName of candidateModels) {
+            try {
+              statusEl.textContent = `⏳ Đang phân tích ảnh/video qua ${mName}...`;
+              rawText = await callGenerateContentEndpoint(apiKey, mName, mediaItems, promptText, true);
+              if (rawText) break;
+            } catch (e) {
+              attemptErrors.push(`[${mName}]: ${e.message}`);
+            }
+          }
+        }
+
+        if (!rawText) {
+          const availNote = discovered.length ? ` (Models khả dụng trên key: ${discovered.slice(0, 6).join(", ")})` : "";
+          throw new Error((attemptErrors.slice(0, 3).join(" | ") || "Không kết nối được Gemini API.") + availNote);
+        }
+
+        const parsed = extractJsonFromAiText(rawText);
         addImportedLesson(parsed);
         statusEl.textContent = "";
       } catch (err) {
@@ -5643,7 +5800,9 @@ Hãy tạo ít nhất 8-15 câu cho part1_scramble, 8-15 câu cho part2_translat
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").then(reg => {
+          if (reg && typeof reg.update === "function") reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
   </script>
